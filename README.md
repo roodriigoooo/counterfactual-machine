@@ -31,6 +31,16 @@ In the two-ball experiment, a striker bounces toward a receiver on a shelf. To d
 
 ![A held-out 15 mm leftward shift produces two near-zero clearance estimates. A conditional Student-t distribution assigns 48% probability to contact. The reference simulator measures a 3.6 mm miss.](docs/figures/contact-probability.svg)
 
-The largest practical gain came from knowing **where to spend precision**. Computing just the first bumper impact on a finer clock recovered nine of ten recorded misses. On 48 fresh shelf layouts it reduced receiver trajectory error from **13.13 to 10.25 mm**, at roughly the original runtime. The uncertainty model also shows its limits: its 90% band covered the entire edit grid on **52 of 64** new layouts. [Methods, failures and reproduction commands](docs/relay-encounter.md)
+The largest gain in the known-physics setting came from skipping empty time steps instead of patching coarse clocks. An event-driven solver that jumps straight through free flight and flat slides matches the 1920 Hz simulator to **0.22 mm** across 48 fresh shelves (zero missed or invented hits) in **9.6 ms**, down from 230 ms for a fixed 960 Hz forecast. [Adaptive solver results](artifacts/relay-adaptive/results.json) · [Earlier encounter diagnosis](docs/relay-encounter.md)
 
-Run the checks with `uv run pytest -q` and `npm test --prefix ui`. To redraw the two diagrams from the saved records, run `uv run python scripts/draw_overview.py`.
+## What if the physics is partly hidden?
+
+When the geometry and materials are already known, fast exact physics leaves little room for a learned residual. That changes when each scene has hidden receiver mass, bounciness, and friction, and you only see **one noisy drop** at the starting bumper position.
+
+Here an event-graph neural network looks at where the observed drop drifted away from a default rollout and proposes a distribution over the hidden parameters. A tempered two-round sequential Monte Carlo (SMC) update then runs 24 fast event-driven drops to refine that guess. If one extra drop is allowed, the model picks the shift where its particles disagree most — turning uncertainty into a targeted test.
+
+![On held-out shelf 183036, a single drop misses the receiver, leaving mass uncertain. An event-graph GNN and tempered SMC propose a +14 mm probe where particles disagree most; the probe hits the receiver, updates mass from 0.83 to 1.73 kg (true 1.62), and cuts unseen-shift error from 109 to 25 mm.](docs/figures/hidden-physics-abduction.svg)
+
+Across 64 fresh test shelves and three training seeds, passive **GNN+SMC** brings unseen-shift receiver error down from **115.4 mm** (default physics) and **65.7 mm** (24-eval optimization) to **37.9 mm**, significantly beating blind importance sampling (**48.7 mm**) and edging out prior-only SMC (**42.7 mm**). Adding one uncertainty-picked probe drops error on the remaining unseen shifts to **25.3 mm**, beating random probing (**29.8 mm**). Where the first drop misses the second ball, one well-placed probe can uncover the hidden mass directly — though on layouts where no shift reaches the receiver, mass stays unobservable. [Abduction and active-probe results](artifacts/abduction-smc-active/results.json)
+
+Run the checks with `uv run pytest -q` and `npm test --prefix ui`. To redraw the three diagrams from the saved records, run `uv run python scripts/draw_overview.py`.

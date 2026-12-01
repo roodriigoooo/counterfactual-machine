@@ -8,6 +8,7 @@ from matplotlib.patches import Circle, FancyArrowPatch, PathPatch, Polygon, Rect
 from matplotlib.path import Path as Shape
 
 from counterfactual.figures import plt, style
+from counterfactual.relay_adaptive import adaptive_forecast
 from counterfactual.relay_forecast import forecast, layout
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -295,6 +296,196 @@ def contact():
     )
 
 
+def _mini_landscape(ax, x, y, w, h, grid_mm, y_true, y_pred, sd_pred, u_probe, pred_col, pred_ls, pred_tag):
+    ax.add_patch(Rectangle((x, y), w, h, fc="#f7f9f7", ec="#b1bdbb", lw=0.8))
+    pad_l, pad_r, pad_t, pad_b = 10, 8, 8, 16
+    gx = np.asarray(grid_mm, dtype=float)
+    yt = np.asarray(y_true, dtype=float)
+    yp = np.asarray(y_pred, dtype=float)
+    sp = np.asarray(sd_pred, dtype=float)
+    ymax = 1320.0
+
+    def map_x(val):
+        return x + pad_l + (val - gx.min()) / (gx.max() - gx.min()) * (w - pad_l - pad_r)
+
+    def map_y(val):
+        clipped = np.clip(val, 0.0, ymax)
+        return y + h - pad_b - (clipped / ymax) * (h - pad_t - pad_b)
+
+    px = map_x(gx)
+    ax.plot([x + pad_l, x + w - pad_r], [map_y(0.0), map_y(0.0)], color="#cfd8d6", lw=0.7)
+    # Probe vertical marker
+    ux = map_x(u_probe)
+    ax.plot([ux, ux], [y + pad_t, y + h - pad_b], color=CORAL, ls="-.", lw=1.1, alpha=0.85)
+    # Uncertainty band
+    y_lo = map_y(np.maximum(0.0, yp - sp))
+    y_hi = map_y(yp + sp)
+    ax.fill_between(px, y_hi, y_lo, color=pred_col, alpha=0.18, lw=0)
+    # Curves
+    ax.plot(px, map_y(yt), color=INK, lw=1.6, solid_capstyle="round")
+    ax.plot(px, map_y(yp), color=pred_col, lw=1.5, ls=pred_ls, solid_capstyle="round")
+    # Highlight probe point on predicted curve
+    p_idx = int(np.argmin(np.abs(gx - u_probe)))
+    ax.scatter([ux], [map_y(yp[p_idx])], color=CORAL, edgecolors="white", s=22, lw=0.7, zorder=6)
+    # Compact inline key in empty upper-left corner
+    ax.plot([x + 12, x + 24], [y + 16, y + 16], color=INK, lw=1.5)
+    label(ax, x + 28, y + 16, "true", 8.5, INK, "left")
+    ax.plot([x + 12, x + 24], [y + 29, y + 29], color=pred_col, lw=1.5, ls=pred_ls)
+    label(ax, x + 28, y + 29, pred_tag, 8.5, pred_col, "left")
+    label(ax, x + w / 2, y + h - 6.5, "bumper shift u", 8.5, SLATE)
+
+
+def abduction():
+    report = read("artifacts/abduction-smc-active/results.json")
+    g = report["gallery"]
+    parent = int(g["parent"])
+    tp = g["true_params"]
+    pt = g["passive_theta"]
+    at = g["active_theta"]
+    u_probe_m = g["u_probe_mm"] / 1000.0
+    world = layout(parent, elevated=True)
+
+    # Simulate exact striker + receiver paths for u=0 and u=u_probe under true hidden params
+    paths, _, _, _ = adaptive_forecast(
+        world,
+        [0.0, u_probe_m],
+        [tp[0], tp[0]],
+        1920,
+        restitution_scale=[tp[1], tp[1]],
+        friction_scale=[tp[2], tp[2]],
+        record_events=False,
+    )
+
+    fig, ax = canvas(366)
+    label(ax, 25, 22, "Guessing hidden physics from one drop, then picking one probe", 20, align="left")
+    ax.plot([25, 935], [44, 44], color="#dbe3e1", lw=0.8)
+
+    # --- Row 1: Passive 1-drop abduction (u = 0) ---
+    playfield(
+        ax,
+        world.scene.model_dump(),
+        25,
+        66,
+        146,
+        92,
+        edit=0.0,
+        paths=[(paths[0, :, 0], BLUE, "-")],
+        receiver=world.receiver,
+    )
+    label(ax, 98, 173, "One noisy drop (u = 0)", 11.5)
+    arrow(ax, 176, 112, 206, 112)
+
+    encoder(ax, 211, 80, 126, 64, "Event-graph\nGNN", "#e5edf3", BLUE)
+    label(ax, 274, 173, "First guess", 11.5)
+    arrow(ax, 342, 112, 372, 112)
+
+    ax.add_patch(Rectangle((377, 80), 134, 64, fc="#e4f0eb", ec=TEAL, lw=1.05))
+    label(ax, 444, 112, "Tempered SMC\n(12 + 12 drops)", 13)
+    label(ax, 444, 173, "Fast event-driven solver", 11.5)
+    arrow(ax, 516, 112, 548, 112)
+
+    _mini_landscape(
+        ax,
+        554,
+        64,
+        186,
+        96,
+        g["grid_mm"],
+        g["true_travel_mm"],
+        g["passive_travel_mm"],
+        g["passive_sd_mm"],
+        g["u_probe_mm"],
+        BLUE,
+        ":",
+        "passive",
+    )
+    label(ax, 647, 173, f"Passive fit ({g['passive_rmse_mm']:.0f} mm err)", 11.5)
+    arrow(ax, 746, 112, 778, 112, CORAL)
+
+    ax.add_patch(Rectangle((784, 78), 150, 68, fc="#faeee9", ec=CORAL, lw=1.05))
+    label(ax, 859, 102, "Pick shift with\nlargest spread", 12.5, INK)
+    label(ax, 859, 131, f"probe u = {g['u_probe_mm']:+.0f} mm", 11.5, CORAL, weight="bold")
+
+    # Stepped dashed connector from Row 1 probe choice to Row 2 active drop
+    ax.plot([859, 859, 98], [148, 195, 195], color=CORAL, ls=(0, (3, 3)), lw=1.15)
+    arrow(ax, 98, 195, 98, 212, CORAL, True)
+    label(ax, 852, 184, "run one active probe", 10.5, CORAL, "right")
+
+    # --- Row 2: Active 1-probe drop & 2-drop update ---
+    playfield(
+        ax,
+        world.scene.model_dump(),
+        25,
+        216,
+        146,
+        92,
+        edit=u_probe_m,
+        paths=[(paths[1, :, 0], BLUE, "-"), (paths[1, :, 1], TEAL, "-")],
+        receiver=world.receiver,
+    )
+    label(ax, 98, 322, f"Probe hits receiver ({g['u_probe_mm']:+.0f} mm)", 11.5)
+    arrow(ax, 176, 262, 206, 262)
+
+    ax.add_patch(Rectangle((211, 230), 134, 64, fc="#efeaf4", ec=VIOLET, lw=1.05))
+    label(ax, 278, 262, "2-drop SMC\nupdate", 13)
+    label(ax, 278, 322, "Reweight with both drops", 11.5)
+    arrow(ax, 350, 262, 382, 262)
+
+    # Parameter recovery card
+    ax.add_patch(Rectangle((387, 220), 206, 84, fc="#f7f9f7", ec="#b1bdbb", lw=0.9))
+    rows = [
+        ("Mass", pt[0], at[0], tp[0], TEAL),
+        ("Bounce", pt[1], at[1], tp[1], INK),
+        ("Friction", pt[2], at[2], tp[2], SLATE),
+    ]
+    for idx, (name, v0, v1, vt, col) in enumerate(rows):
+        ry = 238 + idx * 24
+        label(ax, 398, ry, name, 11, SLATE, "left")
+        label(ax, 456, ry, f"{v0:.2f} → {v1:.2f}", 11.5, col, "left")
+        label(ax, 583, ry, f"({vt:.2f})", 10.5, SLATE, "right")
+    label(ax, 490, 322, "Estimated → updated (true)", 11.5)
+    arrow(ax, 598, 262, 628, 262)
+
+    _mini_landscape(
+        ax,
+        634,
+        214,
+        186,
+        96,
+        g["grid_mm"],
+        g["true_travel_mm"],
+        g["active_travel_mm"],
+        g["active_sd_mm"],
+        g["u_probe_mm"],
+        TEAL,
+        "--",
+        "updated",
+    )
+    label(ax, 727, 322, f"Updated fit ({g['active_rmse_mm']:.0f} mm err)", 11.5)
+    arrow(ax, 825, 262, 853, 262, TEAL)
+
+    ratio = g["passive_rmse_mm"] / g["active_rmse_mm"]
+    label(ax, 898, 249, f"{ratio:.1f}×", 26, TEAL)
+    label(ax, 898, 276, "lower error on", 11.5)
+    label(ax, 898, 291, "unseen shifts", 11.5)
+
+    label(
+        ax,
+        25,
+        351,
+        f"Shelf {parent}   ·   True hidden (mass, bounce, friction) = ({tp[0]:.2f}, {tp[1]:.2f}, {tp[2]:.2f}). "
+        f"One probe hits the receiver and cuts unseen-edit error from {g['passive_rmse_mm']:.0f} to {g['active_rmse_mm']:.0f} mm.",
+        11.2,
+        SLATE,
+        "left",
+    )
+    save(
+        fig,
+        "hidden-physics-abduction",
+        "Event-graph GNN proposal, tempered SMC, and one active uncertainty-driven probe on a real held-out shelf layout.",
+    )
+
+
 if __name__ == "__main__":
     style()
     plt.rcParams.update(
@@ -302,3 +493,4 @@ if __name__ == "__main__":
     )
     learning()
     contact()
+    abduction()
