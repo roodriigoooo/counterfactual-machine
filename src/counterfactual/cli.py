@@ -65,6 +65,21 @@ def main():
         elif kind == "relay-encounter-v1":
             from .relay_encounter_figures import draw
             result = draw(args.output)
+        elif kind == "shelf-routes-v1":
+            from .shelf_figures import draw
+            result = draw(args.output)
+        elif kind == "relay-adaptive-v1":
+            from .relay_adaptive_figures import draw
+            result = draw(args.output)
+        elif kind == "bifurcation-conformal-v1":
+            from .bifurcation_figures import draw
+            result = draw(args.output)
+        elif kind == "counterfactual-abduction-v1":
+            from .abduction_figures import draw
+            result = draw(args.output)
+        elif kind == "abduction-smc-active-v1":
+            from .abduction_smc_figures import draw
+            result = draw(args.output)
         elif kind == "impact-decoder-v1":
             from .impact_report import draw
             result = draw(args.output)

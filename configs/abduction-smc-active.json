@@ -1,0 +1,45 @@
+{
+  "kind": "abduction-smc-active-v1",
+  "description": "Phase 2B (Tempered-Likelihood 2-Round MIS-SMC) + Phase 2C (Active 1-Probe EIG Causal Abduction) on 440 fresh disjoint relay parents.",
+  "param_bounds": {
+    "mass": [0.45, 2.35],
+    "e_scale": [0.55, 1.30],
+    "mu_scale": [0.35, 1.85]
+  },
+  "sigma_obs_m": 0.004,
+  "tau_grid_m": [0.008, 0.012, 0.018, 0.026, 0.038, 0.055],
+  "val_min_median_ess": 3.5,
+  "abduction_budget": 24,
+  "smc_round1_particles": 12,
+  "smc_round2_particles": 12,
+  "rollout_particles": 12,
+  "defensive_prior_weight_r1": 0.15,
+  "defensive_prior_weight_r2": 0.10,
+  "grid_size": 17,
+  "margin_m": 0.005,
+  "goal_travel_m": 0.35,
+  "nominal_margin_m": 0.03,
+  "risk_p10_travel_m": 0.38,
+  "risk_min_prob": 0.85,
+  "offsets_mm": [-5.0, -2.5, 0.0, 2.5, 5.0],
+  "alpha": 0.10,
+  "seeds": [0, 1, 2],
+  "epochs": 140,
+  "batch_size": 32,
+  "lr": 0.0025,
+  "weight_decay": 0.0005,
+  "cohorts": {
+    "fit": {"seed_start": 180000, "count": 200},
+    "val": {"seed_start": 181000, "count": 48},
+    "cal": {"seed_start": 182000, "count": 64},
+    "test": {"seed_start": 183000, "count": 64},
+    "decisions": {"seed_start": 184000, "count": 64}
+  },
+  "timing_parents": 12,
+  "timing_repeats": 2,
+  "bootstrap_draws": 2000,
+  "gates": {
+    "phase2b_smc": "gnn_smc significantly beats prior_analytic, map_opt, gnn_amortized, and prior_smc (upper 95% CI < 0) on held-out 1920 Hz counterfactual RMSE AND achieves median ESS >= 3.5 with >= 85% whole-parent conformal coverage and tighter conformal bands than prior_smc.",
+    "phase2c_active": "gnn_eig_probe significantly reduces counterfactual RMSE vs passive gnn_smc AND beats random_probe and prior_eig_probe (point estimate & CI), while significantly reducing receiver-mass MAE on u=0 untouched parents."
+  }
+}

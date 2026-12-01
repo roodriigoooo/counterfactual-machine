@@ -1,0 +1,32 @@
+{
+  "version": "counterfactual-abduction-v1",
+  "fit": [170000, 160],
+  "val": [171000, 48],
+  "calibration": [172000, 64],
+  "test": [173000, 64],
+  "decisions": [174000, 64],
+  "param_bounds": {
+    "mass": [0.45, 2.35],
+    "e_scale": [0.55, 1.30],
+    "mu_scale": [0.35, 1.85]
+  },
+  "sigma_obs_m": 0.004,
+  "likelihood_sigma_m": 0.025,
+  "grid": 17,
+  "epsilon_m": 0.005,
+  "offsets_m": [-0.005, -0.0025, 0.0, 0.0025, 0.005],
+  "reference_hz": [1920, 3840],
+  "target_travel_m": 0.35,
+  "abduction_budget": 24,
+  "rollout_particles": 8,
+  "defensive_prior_weight": 0.15,
+  "seeds": [0, 1, 2],
+  "epochs": 140,
+  "batch_size": 32,
+  "lr": 0.002,
+  "weight_decay": 0.0005,
+  "alpha": 0.1,
+  "bootstrap": 2000,
+  "seed": 9413,
+  "gate": "On 64 fresh test parents (173000-173063) with hidden (mass, restitution, friction) observed only via a noisy 4 mm original u=0 release, gnn_snis must beat prior_analytic, prior_is, and map_opt (all matched at 24 abduction physics evaluations) on counterfactual receiver path RMSE across edited futures (negative upper paired-parent 95% CI), show higher ESS than prior_is, and improve conformalized robust repair yield or precision on 64 fresh decision parents (174000-174063)."
+}
