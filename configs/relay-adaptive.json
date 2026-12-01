@@ -1,0 +1,13 @@
+{
+  "version": "relay-adaptive-v1",
+  "parents": [160000, 48],
+  "timing_parents": 12,
+  "archive": [123019, 0.015],
+  "grid": 17,
+  "first_bumper_hz": 1920,
+  "reference_hz": [1920, 3840],
+  "arms": ["fixed_480", "fixed_960", "fixed_1920", "adaptive_1920", "adaptive_3840"],
+  "bootstrap": 2000,
+  "seed": 8841,
+  "gate": "On 48 fresh shelf parents (160000-160047), adaptive_1920 must beat fixed_960 on receiver path RMSE with negative upper paired-parent 95% CI at both 1920 Hz and 3840 Hz references, and beat fixed_960 on median sequential rotating-order runtime per 17-edit grid."
+}

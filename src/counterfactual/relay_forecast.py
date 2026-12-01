@@ -48,6 +48,7 @@ def forecast(
     initial_state=None,
     observe=None,
     first_bumper_hz=None,
+    striker_motion=None,
 ):
     """Only supplied masses enter dynamics. Each row owns its own bodies and constraints."""
     if hz < 60 or hz % 60:
@@ -73,6 +74,23 @@ def forecast(
     v = np.broadcast_to([b.velocity for b in balls], xy.shape).copy()
     w = np.broadcast_to([b.angular_velocity for b in balls], inv.shape).copy()
     ticks = round(scene.horizon * hz)
+    replacements = {} if striker_motion is None else striker_motion
+    for tick, (rows, motion) in replacements.items():
+        rows = np.asarray(rows)
+        if (
+            not isinstance(tick, (int, np.integer))
+            or not start_tick < tick <= ticks
+            or rows.ndim != 1
+            or rows.dtype.kind not in "iu"
+            or np.any(rows < 0)
+            or np.any(rows >= len(edits))
+            or len(np.unique(rows)) != len(rows)
+            or np.shape(motion) != (len(rows), 3)
+            or not np.isfinite(motion).all()
+        ):
+            raise ValueError(
+                "Expected unique striker rows and finite vx, vy, spin at a future tick"
+            )
     if not 0 <= start_tick < ticks or (start_tick and initial_state is None):
         raise ValueError("A restart needs a state and a tick within the release")
     handoffs = {}
@@ -190,6 +208,10 @@ def forecast(
             for impact in handoffs[tick]:
                 i, state = impact.row, impact.state
                 xy[i, 0], v[i, 0], w[i, 0] = state[:2], state[2:4], state[4]
+        if tick in replacements:
+            rows, motion = replacements[tick]
+            motion = np.asarray(motion)
+            v[rows, 0], w[rows, 0] = motion[:, :2], motion[:, 2]
         if observe is not None:
             observe(tick, xy, v, w, contacts)
         maximum = np.maximum(

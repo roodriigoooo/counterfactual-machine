@@ -31,7 +31,7 @@ Clearances are in millimeters. The final column records whether computing only t
 | 123026 | −7.5 | +238.8 | −186.0 | −197.6 | Yes |
 | 123029 | −45.0 | +174.1 | −3.5 | +14.0 | Yes, rate sensitive |
 
-**The remaining miss locates the next test.** On parent 123019 at +15 mm, restoring even the exact outgoing bumper state still led to a miss under the subsequent coarse transitions. Restoring the striker before the floor bounce recovered the collision. The simulator next struck the rounded shelf end, with its center 127 mm beyond the planar span, then bounced along the face. About 9 ms before transfer, the forecast placed the disks 180 mm apart surface-to-surface and closing at 0.52 m/s; the reference had 7.5 mm and 0.85 m/s. Substituting only the striker position before the first shelf impact recovered the event. Immediately after that impact, substituting only its velocity and spin recovered it. This distinguishes an inaccurate approach to the shelf from the outgoing motion it produces. The test establishes sufficient repairs at particular times; it cannot assign a unique fraction of the error to each bounce. [Full event sequence and restart ticks](../artifacts/relay-encounter/diagnosis.json).
+**The remaining miss motivated the shelf experiment below.** On parent 123019 at +15 mm, restoring even the exact outgoing bumper state still led to a miss under the subsequent coarse transitions. Restoring the striker before the floor bounce recovered the collision. The simulator next struck the rounded shelf end, with its center 127 mm beyond the planar span, then bounced along the face. About 9 ms before transfer, the forecast placed the disks 180 mm apart surface-to-surface and closing at 0.52 m/s; the reference had 7.5 mm and 0.85 m/s. Substituting only the striker position before the first shelf impact recovered the event. Immediately after that impact, substituting only its velocity and spin recovered it. This distinguishes an inaccurate approach to the shelf from the outgoing motion it produces. The test establishes sufficient repairs at particular times; it cannot assign a unique fraction of the error to each bounce. [Full event sequence and restart ticks](../artifacts/relay-encounter/diagnosis.json).
 
 ## Encoding an isolated bounce
 
@@ -99,4 +99,55 @@ Run from the project root. The first command records 32 historical and 167 new t
 .venv/bin/python -m pytest -q
 ```
 
-The next representation experiment is at the **finite shelf end**. Label face contact, endpoint contact and bypass on paired fine-reference releases. Encode incoming position relative to the edge, local contact normal, tangential speed and spin. Compare a single continuous residual with a distribution conditional on those three outcomes, using the same upstream first-bumper calculation and equal compute. A test on fresh layouts should measure mode probability, conditional outgoing motion, whole-release receiver error and worst-parent band failures. A contact-frame decoder has precedent in learned contact simulation. The advantage of conditioning on the shelf outcome in this task is a testable hypothesis. [ContactNets](https://proceedings.mlr.press/v155/pfrommer21a.html). The measured benefit so far belongs to analytic event-state encoding; a learned phase or response advantage remains open.
+## What happens at the shelf end?
+
+A +15 mm bumper shift on layout 123019 sends the striker off the floor and into the rounded shelf end. The routed decoder recovered the ensuing striker–receiver contact. It assigned **98.6%** probability to the end route and predicted **17.8 mm** of receiver travel. The references measured **50.3 and 49.6 mm**. The predicted transfer came at 1.971 s, about 51 ms late. Both analytic forecasts, the local clock correction and the pooled decoder missed the transfer. We chose this case before designing the experiment and excluded its entire parent from training, calibration and testing. [Recorded edit, model outputs and references](../artifacts/shelf-routes/results.json).
+
+![A 15 mm change sends a striker from the underside of the shelf to its rounded end. The analytic 960 Hz rollout has the lowest receiver error. Comparing outgoing velocities at matching impact phases reduces discrepancy.](../artifacts/shelf-routes/shelf-routes.png)
+
+### What the predictor sees
+
+Each edit produces two analytic releases at 480 and 960 Hz with the same 1920 Hz first-bumper calculation. The lower-rate release supplies the first striker–shelf contact or, on a bypass, the closest shelf pass. At that location we encode the signed distance to the end of the flat span, the surface normal, incoming normal and tangential speed, rim speed, prior floor/receiver contacts and inter-clock disagreement. Reflecting a layout reverses both horizontal velocity and spin. The encoded coordinates preserve that symmetry. The predictor can run from the initial scene and the edit grid alone. [Encoder](../src/counterfactual/shelf_routes.py) · [Inference entry point](../src/counterfactual/shelf_experiment.py).
+
+The clock-only probability is a smoothed three-outcome frequency table indexed by the two predicted routes. A regularized softmax learns an additive correction to its log probabilities from the contact frame. For the motion comparison we fit a pooled linear residual around the finer clock's motion, then shrink three route-specific residuals toward that shared response. The routed arm chooses the most probable route and decodes one outgoing state in normal, tangent and rim-speed coordinates. Each local arm writes velocity and spin once, four coarse ticks after the predicted encounter, and integrates the remaining release. They share a 25 mm admission distance and a 0.5 m/s bound on the combined motion change. The learned correction is a velocity residual and can change kinetic energy. [Fitted coefficients](../artifacts/shelf-routes/model.json) · [Protocol and gate](../configs/shelf-routes.json).
+
+More formally, let $(a,b)$ be the two analytic route labels, $\pi_{ab,r}$ their smoothed training frequency for reference route $r$, and $\phi(S,u)$ the features of scene $S$ under edit $u$. The contextual probability is
+
+$$
+p_r(S,u) = \frac{\pi_{ab,r}\exp(w_r^\top\phi(S,u))}
+{\sum_j \pi_{ab,j}\exp(w_j^\top\phi(S,u))}.
+$$
+
+With zero contextual weights this recovers the clock-only predictor exactly. Both references contribute half of one observation per edit, including when their labels disagree. The motion decoder then uses the shared ridge fit plus the residual for $\arg\max_r p_r$. This makes route probability and conditional motion separately testable.
+
+The label is the **first** striker–shelf begin callback over two seconds with both disks active. A center projected onto the flat span gives a face label, a center beyond the span gives an end label, and a release with no callback gives a bypass. This definition includes underside hits and shelf contacts after a receiver transfer. Later face bounces keep the first label intact. The 48 training layouts supplied 816 edits. We reserved two disjoint groups of 19 layouts for calibration and 40 for testing, each with all 17 sibling edits. At 1920 Hz the test set contained 297 face, 260 end and 123 bypass labels across 36, 40 and 35 distinct layouts respectively. Three of 680 labels changed at 3840 Hz. Every test parent had an adjacent pair of edits that changed route at both references, with 148 such pairs in total. Panel (a) shows the first test layout and its first adjacent stable face/end switch. The circles mark the ball at the actual callback. [Counts for every split and paired example](../artifacts/shelf-routes/results.json).
+
+### Which predictions improved?
+
+| Forecast | Mean receiver path RMSE, mm (1920 / 3840 Hz reference) | 90th percentile of parent mean error, mm (1920 Hz) | Invented / missed transfers (1920 Hz) |
+|---|---:|---:|---:|
+| Analytic 480 Hz | 6.80 / 6.94 | 21.13 | 6 / 3 |
+| Analytic 960 Hz | **4.24 / 4.78** | **9.44** | 1 / 3 |
+| Local clock correction | 6.84 / 7.00 | 22.53 | 4 / 2 |
+| Pooled residual | 8.41 / 8.61 | 25.45 | 8 / 4 |
+| Route-conditioned residual | 9.43 / 9.61 | 27.20 | 8 / 5 |
+
+The clock-only and contextual classifiers got 672 and 671 of 680 test routes right at 1920 Hz. The difference in multiclass Brier score (contextual minus clock-only) was +0.00144, with a paired-parent 95% interval of −0.00111 to +0.00476. Lower scores are better. The routed arm reduced mean local velocity error from 0.362 to 0.332 m/s against the pooled arm over 564 eligible edits, but increased mean receiver error by 1.02 mm (−0.15 to +2.65). Relative to the full 960 Hz analytic prediction, it increased receiver error by **5.19 mm** (+2.92 to +7.83). At 1920 Hz it corrected two of that solver’s transfer classifications and introduced eleven errors. At 3840 Hz it corrected three and introduced ten. Intervals resample whole layouts 2,000 times. The routed decoder took a median 456 ms per 17-edit grid, against 221 ms for the standalone 960 Hz solver across six sequentially timed layouts. The two learned arms and the local clock control cost 456–457 ms each. The predeclared decision gate stayed closed. [Scores, tail errors and intervals](../artifacts/shelf-routes/results.json) · [Per-layout timings](../artifacts/shelf-routes/timing.json).
+
+For simultaneous receiver-travel bands we used one calibration score per layout, the maximum absolute travel error across both clocks and all 17 edits divided by 1 mm plus the two analytic forecasts' travel disagreement. Each independent calibration took the 18th of 19 scores. The routed arm's nominal 90% band covered **30/40** complete test layouts with the first calibration and **38/40** with the second. The median widths were **32 and 299 mm**. Both draws evaluated the same test layouts. The greatest routed mean path error occurred on layout 153018, at 60.1 and 67.0 mm at the two references. [Calibration failures by layout, edit and clock](../artifacts/shelf-routes/results.json).
+
+### Where the remaining error lives
+
+The retrospective comparison in panel (c) fixes the predicted route and changes how we compare the analytic striker's outgoing velocity with the reference. Among 550 face/end encounters with matching analytic and reference routes and a full measurement window, **34 reference strikers had yet to hit the shelf at the time the forecast was scored as outgoing**. Comparing both velocities 8.33 ms after their own first impact reduced mean discrepancy from **0.245 to 0.088 m/s**. Comparing each velocity's components in its own contact frame reduced it further to **0.064 m/s**. At 3840 Hz the corresponding values were 0.277, 0.105 and 0.075 m/s over 548 encounters. Restricting the comparison to matching, realized encounters makes this an alignment diagnostic. For a parent-weighted estimate at 1920 Hz, the phase-aligned minus shared-clock difference was −0.186 m/s (paired 95% interval −0.310 to −0.073). Runtime inference must predict the impact time and contact normal. [Per-edit phase and angle audit](../artifacts/shelf-routes/phase.json).
+
+For the archived rounded-end miss, event-time alignment alone gave 0.105 m/s discrepancy against 0.103 at the shared clock. The two contact normals differed by **2.89°**. Expressing motion in each contact's own frame reduced the discrepancy to **0.026 m/s**. This suggests a specific next test. Predict impact time and the signed point along the finite surface conditional on the route, derive the normal from that point, and decode outgoing motion in that frame. A bypass carries no shelf impulse. Compare an analytic event-time and contact-point calculation against a learned residual on fresh parents, measuring both the local errors and receiver travel. [Archived normal and velocities](../artifacts/shelf-routes/phase.json).
+
+A second run regenerated all 127 layouts from their seeds. The fitted coefficients, comparison results and per-edit phase audit matched byte for byte. Run the commands below from the repository root. The final command redraws the figure from the saved measurements alone.
+
+```sh
+.venv/bin/python -m counterfactual.shelf_routes
+.venv/bin/python -m counterfactual.shelf_experiment
+.venv/bin/python -m counterfactual.shelf_phase
+.venv/bin/python -m counterfactual.shelf_experiment --timing
+.venv/bin/python -m counterfactual.cli figures --output artifacts/shelf-routes
+```

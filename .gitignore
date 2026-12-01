@@ -36,6 +36,7 @@ GEMINI.md
 /docs/figures/*
 !/docs/figures/learning-from-edits.svg
 !/docs/figures/contact-probability.svg
+!/docs/figures/hidden-physics-abduction.svg
 
 # Generated training data and local experiment runs
 /data/
@@ -88,3 +89,46 @@ GEMINI.md
 !/artifacts/relay-encounter/parents/
 /artifacts/relay-encounter/parents/*
 !/artifacts/relay-encounter/parents/*.json
+
+# Finite-shelf route experiment; regenerate per-edit trajectory caches locally.
+!/artifacts/shelf-routes/
+/artifacts/shelf-routes/*
+!/artifacts/shelf-routes/model.json
+!/artifacts/shelf-routes/results.json
+!/artifacts/shelf-routes/phase.json
+!/artifacts/shelf-routes/timing.json
+!/artifacts/shelf-routes/report-kind.json
+!/artifacts/shelf-routes/shelf-routes.png
+!/artifacts/shelf-routes/shelf-routes.svg
+!/artifacts/shelf-routes/shelf-routes.pdf
+
+# Adaptive event-driven solver, bifurcation conformal, and counterfactual abduction studies.
+!/artifacts/relay-adaptive/
+/artifacts/relay-adaptive/*
+!/artifacts/relay-adaptive/results.json
+!/artifacts/relay-adaptive/report-kind.json
+!/artifacts/relay-adaptive/relay-adaptive.png
+!/artifacts/relay-adaptive/relay-adaptive.svg
+
+!/artifacts/bifurcation-conformal/
+/artifacts/bifurcation-conformal/*
+!/artifacts/bifurcation-conformal/results.json
+!/artifacts/bifurcation-conformal/report-kind.json
+!/artifacts/bifurcation-conformal/bifurcation-conformal.png
+!/artifacts/bifurcation-conformal/bifurcation-conformal.svg
+
+!/artifacts/counterfactual-abduction/
+/artifacts/counterfactual-abduction/*
+!/artifacts/counterfactual-abduction/results.json
+!/artifacts/counterfactual-abduction/report-kind.json
+!/artifacts/counterfactual-abduction/counterfactual-abduction.png
+!/artifacts/counterfactual-abduction/counterfactual-abduction.svg
+
+!/artifacts/abduction-smc-active/
+/artifacts/abduction-smc-active/*
+!/artifacts/abduction-smc-active/results.json
+!/artifacts/abduction-smc-active/report-kind.json
+!/artifacts/abduction-smc-active/abduction-smc.png
+!/artifacts/abduction-smc-active/abduction-smc.svg
+!/artifacts/abduction-smc-active/abduction-active-probe.png
+!/artifacts/abduction-smc-active/abduction-active-probe.svg
