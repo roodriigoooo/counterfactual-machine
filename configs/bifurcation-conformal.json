@@ -1,0 +1,20 @@
+{
+  "version": "bifurcation-conformal-v1",
+  "fit": [161000, 64],
+  "calibration_a": [162000, 64],
+  "calibration_b": [163000, 64],
+  "test": [164000, 64],
+  "decisions": [165000, 48],
+  "grid": 17,
+  "epsilon_m": 0.005,
+  "offsets_m": [-0.005, -0.0025, 0.0, 0.0025, 0.005],
+  "reference_hz": [1920, 3840],
+  "target_travel_m": 0.35,
+  "jump_threshold_m": 0.04,
+  "crf_reg": 0.05,
+  "crf_branch_threshold": 0.12,
+  "alpha": 0.1,
+  "bootstrap": 2000,
+  "seed": 9137,
+  "gate": "On 64 fresh test parents (164000-164063) evaluated across all 17 interior edits x 5 offsets x 2 reference clocks (170 realizations/parent), multi-branch conformal must achieve whole-parent coverage consistent with the 90% target across both 64-parent calibration draws, achieve strictly smaller total set width than unimodal conformal (negative upper paired-parent 95% CI), and achieve lower false-robust rate than nominal selection on 48 fresh decision parents (165000-165047)."
+}
