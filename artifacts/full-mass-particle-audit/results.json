@@ -1,0 +1,3979 @@
+{
+  "tau": 0.155,
+  "source": "artifacts/structural-full-mass-final",
+  "model_seed": 0,
+  "model_sha256": "74fabdb20e619c1ea0b9252fa7b620c752446c223f30262937b3da672234b345",
+  "summary": [
+    {
+      "drops": 1,
+      "proposal": "original",
+      "budget": 24,
+      "parents": 24,
+      "median_ess": 3.3997803020016812,
+      "ess_at_least_four": 10,
+      "mean_rmse_mm": 214.00316007027
+    },
+    {
+      "drops": 1,
+      "proposal": "half_prior",
+      "budget": 24,
+      "parents": 24,
+      "median_ess": 4.008851291132473,
+      "ess_at_least_four": 13,
+      "mean_rmse_mm": 198.0018887258856
+    },
+    {
+      "drops": 1,
+      "proposal": "half_prior",
+      "budget": 96,
+      "parents": 24,
+      "median_ess": 15.419873340208106,
+      "ess_at_least_four": 23,
+      "mean_rmse_mm": 174.12097515832295
+    },
+    {
+      "drops": 2,
+      "proposal": "original",
+      "budget": 24,
+      "parents": 24,
+      "median_ess": 3.2760526053224175,
+      "ess_at_least_four": 9,
+      "mean_rmse_mm": 181.9490621699504
+    },
+    {
+      "drops": 2,
+      "proposal": "half_prior",
+      "budget": 24,
+      "parents": 24,
+      "median_ess": 3.4825890407279916,
+      "ess_at_least_four": 8,
+      "mean_rmse_mm": 169.3298887911954
+    },
+    {
+      "drops": 2,
+      "proposal": "half_prior",
+      "budget": 96,
+      "parents": 24,
+      "median_ess": 12.843047929769078,
+      "ess_at_least_four": 21,
+      "mean_rmse_mm": 146.30752576249697
+    },
+    {
+      "drops": 3,
+      "proposal": "original",
+      "budget": 24,
+      "parents": 24,
+      "median_ess": 4.700859322681259,
+      "ess_at_least_four": 14,
+      "mean_rmse_mm": 210.4205541266842
+    },
+    {
+      "drops": 3,
+      "proposal": "half_prior",
+      "budget": 24,
+      "parents": 24,
+      "median_ess": 4.209146558929495,
+      "ess_at_least_four": 14,
+      "mean_rmse_mm": 163.20022970006715
+    },
+    {
+      "drops": 3,
+      "proposal": "half_prior",
+      "budget": 96,
+      "parents": 24,
+      "median_ess": 13.725889960116081,
+      "ess_at_least_four": 23,
+      "mean_rmse_mm": 147.59790392501017
+    }
+  ],
+  "parents": [
+    {
+      "parent": 380200,
+      "n": 2,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 24,
+      "ess": 1.030777406172263,
+      "rmse_mm": 607.7191894589573
+    },
+    {
+      "parent": 380200,
+      "n": 2,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 24,
+      "ess": 5.498567329839725,
+      "rmse_mm": 332.19674994378045
+    },
+    {
+      "parent": 380200,
+      "n": 2,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 96,
+      "ess": 5.493849588791432,
+      "rmse_mm": 153.72503593685119
+    },
+    {
+      "parent": 380200,
+      "n": 2,
+      "drops": 2,
+      "observed": [
+        "base",
+        "bmp_dx-40"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 48,
+      "ess": 2.046285375134291,
+      "rmse_mm": 291.41738813504185
+    },
+    {
+      "parent": 380200,
+      "n": 2,
+      "drops": 2,
+      "observed": [
+        "base",
+        "bmp_dx-40"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 48,
+      "ess": 3.467164214940361,
+      "rmse_mm": 164.60242165423367
+    },
+    {
+      "parent": 380200,
+      "n": 2,
+      "drops": 2,
+      "observed": [
+        "base",
+        "bmp_dx-40"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 192,
+      "ess": 2.808768637227493,
+      "rmse_mm": 177.90587715416402
+    },
+    {
+      "parent": 380200,
+      "n": 2,
+      "drops": 3,
+      "observed": [
+        "base",
+        "bmp_dx-40",
+        "ramp_tilt-"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 72,
+      "ess": 1.0607397448986111,
+      "rmse_mm": 400.1000284543975
+    },
+    {
+      "parent": 380200,
+      "n": 2,
+      "drops": 3,
+      "observed": [
+        "base",
+        "bmp_dx-40",
+        "ramp_tilt-"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 72,
+      "ess": 1.917929007054264,
+      "rmse_mm": 446.7133847500163
+    },
+    {
+      "parent": 380200,
+      "n": 2,
+      "drops": 3,
+      "observed": [
+        "base",
+        "bmp_dx-40",
+        "ramp_tilt-"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 288,
+      "ess": 7.6551884673391895,
+      "rmse_mm": 293.07499270098515
+    },
+    {
+      "parent": 380201,
+      "n": 2,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 24,
+      "ess": 3.1366934186871975,
+      "rmse_mm": 108.06172644525387
+    },
+    {
+      "parent": 380201,
+      "n": 2,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 24,
+      "ess": 1.917508039830192,
+      "rmse_mm": 185.57062358747908
+    },
+    {
+      "parent": 380201,
+      "n": 2,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 96,
+      "ess": 16.814851817024884,
+      "rmse_mm": 216.56281389720348
+    },
+    {
+      "parent": 380201,
+      "n": 2,
+      "drops": 2,
+      "observed": [
+        "base",
+        "ramp_tilt-"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 48,
+      "ess": 5.045258893721107,
+      "rmse_mm": 151.54463675892038
+    },
+    {
+      "parent": 380201,
+      "n": 2,
+      "drops": 2,
+      "observed": [
+        "base",
+        "ramp_tilt-"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 48,
+      "ess": 6.755565229841205,
+      "rmse_mm": 151.86167514451017
+    },
+    {
+      "parent": 380201,
+      "n": 2,
+      "drops": 2,
+      "observed": [
+        "base",
+        "ramp_tilt-"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 192,
+      "ess": 20.225377657213166,
+      "rmse_mm": 120.60653670440101
+    },
+    {
+      "parent": 380201,
+      "n": 2,
+      "drops": 3,
+      "observed": [
+        "base",
+        "ramp_tilt-",
+        "bmp_dy+38"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 72,
+      "ess": 4.740631441868512,
+      "rmse_mm": 245.20967078169002
+    },
+    {
+      "parent": 380201,
+      "n": 2,
+      "drops": 3,
+      "observed": [
+        "base",
+        "ramp_tilt-",
+        "bmp_dy+38"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 72,
+      "ess": 5.008472938827297,
+      "rmse_mm": 92.52853267248918
+    },
+    {
+      "parent": 380201,
+      "n": 2,
+      "drops": 3,
+      "observed": [
+        "base",
+        "ramp_tilt-",
+        "bmp_dy+38"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 288,
+      "ess": 9.312467229070553,
+      "rmse_mm": 153.75819240656662
+    },
+    {
+      "parent": 380202,
+      "n": 2,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 24,
+      "ess": 3.5994171328695708,
+      "rmse_mm": 323.1394679559417
+    },
+    {
+      "parent": 380202,
+      "n": 2,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 24,
+      "ess": 2.635082608372503,
+      "rmse_mm": 366.77691349585615
+    },
+    {
+      "parent": 380202,
+      "n": 2,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 96,
+      "ess": 13.224363554891282,
+      "rmse_mm": 266.60730807128175
+    },
+    {
+      "parent": 380202,
+      "n": 2,
+      "drops": 2,
+      "observed": [
+        "base",
+        "bmp_dx-40"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 48,
+      "ess": 3.969397418595413,
+      "rmse_mm": 302.09545645810516
+    },
+    {
+      "parent": 380202,
+      "n": 2,
+      "drops": 2,
+      "observed": [
+        "base",
+        "bmp_dx-40"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 48,
+      "ess": 1.618032154673187,
+      "rmse_mm": 266.6426328296342
+    },
+    {
+      "parent": 380202,
+      "n": 2,
+      "drops": 2,
+      "observed": [
+        "base",
+        "bmp_dx-40"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 192,
+      "ess": 17.855448416397785,
+      "rmse_mm": 200.42717044042976
+    },
+    {
+      "parent": 380202,
+      "n": 2,
+      "drops": 3,
+      "observed": [
+        "base",
+        "bmp_dx-40",
+        "second_bumper_-1"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 72,
+      "ess": 3.627913413492283,
+      "rmse_mm": 289.7775985324067
+    },
+    {
+      "parent": 380202,
+      "n": 2,
+      "drops": 3,
+      "observed": [
+        "base",
+        "bmp_dx-40",
+        "second_bumper_-1"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 72,
+      "ess": 4.60913957806872,
+      "rmse_mm": 228.99119128572357
+    },
+    {
+      "parent": 380202,
+      "n": 2,
+      "drops": 3,
+      "observed": [
+        "base",
+        "bmp_dx-40",
+        "second_bumper_-1"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 288,
+      "ess": 14.845088924121479,
+      "rmse_mm": 193.9156055799279
+    },
+    {
+      "parent": 380203,
+      "n": 2,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 24,
+      "ess": 5.062015300428965,
+      "rmse_mm": 348.2288536515992
+    },
+    {
+      "parent": 380203,
+      "n": 2,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 24,
+      "ess": 4.321775639595608,
+      "rmse_mm": 344.59697065952764
+    },
+    {
+      "parent": 380203,
+      "n": 2,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 96,
+      "ess": 10.134569076135705,
+      "rmse_mm": 368.779091751773
+    },
+    {
+      "parent": 380203,
+      "n": 2,
+      "drops": 2,
+      "observed": [
+        "base",
+        "ramp_tilt-"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 48,
+      "ess": 6.11082321123061,
+      "rmse_mm": 374.57070583842966
+    },
+    {
+      "parent": 380203,
+      "n": 2,
+      "drops": 2,
+      "observed": [
+        "base",
+        "ramp_tilt-"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 48,
+      "ess": 2.95560502508577,
+      "rmse_mm": 339.4396007192521
+    },
+    {
+      "parent": 380203,
+      "n": 2,
+      "drops": 2,
+      "observed": [
+        "base",
+        "ramp_tilt-"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 192,
+      "ess": 15.856536069161521,
+      "rmse_mm": 283.90727883330925
+    },
+    {
+      "parent": 380203,
+      "n": 2,
+      "drops": 3,
+      "observed": [
+        "base",
+        "ramp_tilt-",
+        "second_bumper_-1"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 72,
+      "ess": 3.2890786023286656,
+      "rmse_mm": 370.7017271929782
+    },
+    {
+      "parent": 380203,
+      "n": 2,
+      "drops": 3,
+      "observed": [
+        "base",
+        "ramp_tilt-",
+        "second_bumper_-1"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 72,
+      "ess": 7.2640908956647845,
+      "rmse_mm": 259.3917853355519
+    },
+    {
+      "parent": 380203,
+      "n": 2,
+      "drops": 3,
+      "observed": [
+        "base",
+        "ramp_tilt-",
+        "second_bumper_-1"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 288,
+      "ess": 14.733861851286099,
+      "rmse_mm": 227.98243478334987
+    },
+    {
+      "parent": 380204,
+      "n": 2,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 24,
+      "ess": 6.298754737683099,
+      "rmse_mm": 106.33418332715314
+    },
+    {
+      "parent": 380204,
+      "n": 2,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 24,
+      "ess": 4.4552356852894945,
+      "rmse_mm": 192.14458991644426
+    },
+    {
+      "parent": 380204,
+      "n": 2,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 96,
+      "ess": 27.445470810337703,
+      "rmse_mm": 123.72742792340821
+    },
+    {
+      "parent": 380204,
+      "n": 2,
+      "drops": 2,
+      "observed": [
+        "base",
+        "second_bumper_-1"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 48,
+      "ess": 4.862184394106123,
+      "rmse_mm": 178.87230273231188
+    },
+    {
+      "parent": 380204,
+      "n": 2,
+      "drops": 2,
+      "observed": [
+        "base",
+        "second_bumper_-1"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 48,
+      "ess": 4.854686662188654,
+      "rmse_mm": 322.61912099716454
+    },
+    {
+      "parent": 380204,
+      "n": 2,
+      "drops": 2,
+      "observed": [
+        "base",
+        "second_bumper_-1"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 192,
+      "ess": 3.899059368679035,
+      "rmse_mm": 94.23388328787485
+    },
+    {
+      "parent": 380204,
+      "n": 2,
+      "drops": 3,
+      "observed": [
+        "base",
+        "second_bumper_-1",
+        "ramp_tilt-"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 72,
+      "ess": 6.663301286211367,
+      "rmse_mm": 244.28662002419608
+    },
+    {
+      "parent": 380204,
+      "n": 2,
+      "drops": 3,
+      "observed": [
+        "base",
+        "second_bumper_-1",
+        "ramp_tilt-"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 72,
+      "ess": 3.416583197917522,
+      "rmse_mm": 182.2450011795629
+    },
+    {
+      "parent": 380204,
+      "n": 2,
+      "drops": 3,
+      "observed": [
+        "base",
+        "second_bumper_-1",
+        "ramp_tilt-"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 288,
+      "ess": 3.5117826615762273,
+      "rmse_mm": 126.39509870352325
+    },
+    {
+      "parent": 380205,
+      "n": 2,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 24,
+      "ess": 2.8763307480167635,
+      "rmse_mm": 123.33420492233238
+    },
+    {
+      "parent": 380205,
+      "n": 2,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 24,
+      "ess": 3.1804863814988535,
+      "rmse_mm": 368.1500475385645
+    },
+    {
+      "parent": 380205,
+      "n": 2,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 96,
+      "ess": 19.545495747305463,
+      "rmse_mm": 262.0454004806309
+    },
+    {
+      "parent": 380205,
+      "n": 2,
+      "drops": 2,
+      "observed": [
+        "base",
+        "second_bumper_-1"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 48,
+      "ess": 1.6444406137892562,
+      "rmse_mm": 290.980738038989
+    },
+    {
+      "parent": 380205,
+      "n": 2,
+      "drops": 2,
+      "observed": [
+        "base",
+        "second_bumper_-1"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 48,
+      "ess": 2.5454344836361775,
+      "rmse_mm": 252.6408666704571
+    },
+    {
+      "parent": 380205,
+      "n": 2,
+      "drops": 2,
+      "observed": [
+        "base",
+        "second_bumper_-1"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 192,
+      "ess": 12.852647400191985,
+      "rmse_mm": 235.81345383300103
+    },
+    {
+      "parent": 380205,
+      "n": 2,
+      "drops": 3,
+      "observed": [
+        "base",
+        "second_bumper_-1",
+        "ramp_tilt-"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 72,
+      "ess": 1.7611359459585825,
+      "rmse_mm": 299.0364221921157
+    },
+    {
+      "parent": 380205,
+      "n": 2,
+      "drops": 3,
+      "observed": [
+        "base",
+        "second_bumper_-1",
+        "ramp_tilt-"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 72,
+      "ess": 7.751688274897859,
+      "rmse_mm": 266.18390341973117
+    },
+    {
+      "parent": 380205,
+      "n": 2,
+      "drops": 3,
+      "observed": [
+        "base",
+        "second_bumper_-1",
+        "ramp_tilt-"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 288,
+      "ess": 12.490981757796854,
+      "rmse_mm": 217.22295694462272
+    },
+    {
+      "parent": 380206,
+      "n": 2,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 24,
+      "ess": 3.4814838798660923,
+      "rmse_mm": 189.11131061718237
+    },
+    {
+      "parent": 380206,
+      "n": 2,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 24,
+      "ess": 3.6886257194154455,
+      "rmse_mm": 198.1102511509685
+    },
+    {
+      "parent": 380206,
+      "n": 2,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 96,
+      "ess": 21.827325038642545,
+      "rmse_mm": 175.46677557742342
+    },
+    {
+      "parent": 380206,
+      "n": 2,
+      "drops": 2,
+      "observed": [
+        "base",
+        "bmp_dy+38"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 48,
+      "ess": 2.0801268785038456,
+      "rmse_mm": 178.95078861499945
+    },
+    {
+      "parent": 380206,
+      "n": 2,
+      "drops": 2,
+      "observed": [
+        "base",
+        "bmp_dy+38"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 48,
+      "ess": 7.12624339689947,
+      "rmse_mm": 100.84375008305977
+    },
+    {
+      "parent": 380206,
+      "n": 2,
+      "drops": 2,
+      "observed": [
+        "base",
+        "bmp_dy+38"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 192,
+      "ess": 16.67520411797395,
+      "rmse_mm": 182.14576090600863
+    },
+    {
+      "parent": 380206,
+      "n": 2,
+      "drops": 3,
+      "observed": [
+        "base",
+        "bmp_dy+38",
+        "ramp_tilt-"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 72,
+      "ess": 7.612682286245504,
+      "rmse_mm": 141.31239435384222
+    },
+    {
+      "parent": 380206,
+      "n": 2,
+      "drops": 3,
+      "observed": [
+        "base",
+        "bmp_dy+38",
+        "ramp_tilt-"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 72,
+      "ess": 2.9049087151741677,
+      "rmse_mm": 86.49463893037954
+    },
+    {
+      "parent": 380206,
+      "n": 2,
+      "drops": 3,
+      "observed": [
+        "base",
+        "bmp_dy+38",
+        "ramp_tilt-"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 288,
+      "ess": 10.948113831110405,
+      "rmse_mm": 130.38740174729762
+    },
+    {
+      "parent": 380207,
+      "n": 2,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 24,
+      "ess": 2.924437017098343,
+      "rmse_mm": 472.05017652002033
+    },
+    {
+      "parent": 380207,
+      "n": 2,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 24,
+      "ess": 3.2831259743156243,
+      "rmse_mm": 386.47631804637945
+    },
+    {
+      "parent": 380207,
+      "n": 2,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 96,
+      "ess": 9.179904487770145,
+      "rmse_mm": 322.3558661665495
+    },
+    {
+      "parent": 380207,
+      "n": 2,
+      "drops": 2,
+      "observed": [
+        "base",
+        "ramp_tilt-"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 48,
+      "ess": 4.702337843285008,
+      "rmse_mm": 428.6132998897334
+    },
+    {
+      "parent": 380207,
+      "n": 2,
+      "drops": 2,
+      "observed": [
+        "base",
+        "ramp_tilt-"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 48,
+      "ess": 1.1533914424662737,
+      "rmse_mm": 125.92476644856795
+    },
+    {
+      "parent": 380207,
+      "n": 2,
+      "drops": 2,
+      "observed": [
+        "base",
+        "ramp_tilt-"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 192,
+      "ess": 15.57049012348172,
+      "rmse_mm": 224.8996159758484
+    },
+    {
+      "parent": 380207,
+      "n": 2,
+      "drops": 3,
+      "observed": [
+        "base",
+        "ramp_tilt-",
+        "second_bumper_-1"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 72,
+      "ess": 1.580997390620941,
+      "rmse_mm": 348.18470230742537
+    },
+    {
+      "parent": 380207,
+      "n": 2,
+      "drops": 3,
+      "observed": [
+        "base",
+        "ramp_tilt-",
+        "second_bumper_-1"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 72,
+      "ess": 4.195220298631168,
+      "rmse_mm": 108.43659020462849
+    },
+    {
+      "parent": 380207,
+      "n": 2,
+      "drops": 3,
+      "observed": [
+        "base",
+        "ramp_tilt-",
+        "second_bumper_-1"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 288,
+      "ess": 14.466195810079101,
+      "rmse_mm": 187.13625140589957
+    },
+    {
+      "parent": 380400,
+      "n": 4,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 24,
+      "ess": 5.332197600306949,
+      "rmse_mm": 135.23153622294456
+    },
+    {
+      "parent": 380400,
+      "n": 4,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 24,
+      "ess": 5.790929985190643,
+      "rmse_mm": 193.6856039835183
+    },
+    {
+      "parent": 380400,
+      "n": 4,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 96,
+      "ess": 21.282642983498917,
+      "rmse_mm": 87.23256735616309
+    },
+    {
+      "parent": 380400,
+      "n": 4,
+      "drops": 2,
+      "observed": [
+        "base",
+        "vel_slow_hi"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 48,
+      "ess": 1.6092184369182316,
+      "rmse_mm": 66.20247790025037
+    },
+    {
+      "parent": 380400,
+      "n": 4,
+      "drops": 2,
+      "observed": [
+        "base",
+        "vel_slow_hi"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 48,
+      "ess": 2.617528117865451,
+      "rmse_mm": 108.86638232814414
+    },
+    {
+      "parent": 380400,
+      "n": 4,
+      "drops": 2,
+      "observed": [
+        "base",
+        "vel_slow_hi"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 192,
+      "ess": 17.313674022778294,
+      "rmse_mm": 67.07158103092935
+    },
+    {
+      "parent": 380400,
+      "n": 4,
+      "drops": 3,
+      "observed": [
+        "base",
+        "vel_slow_hi",
+        "bmp_dy+38"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 72,
+      "ess": 2.5592682598327943,
+      "rmse_mm": 90.27648801152473
+    },
+    {
+      "parent": 380400,
+      "n": 4,
+      "drops": 3,
+      "observed": [
+        "base",
+        "vel_slow_hi",
+        "bmp_dy+38"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 72,
+      "ess": 2.232676081351895,
+      "rmse_mm": 62.231178923019414
+    },
+    {
+      "parent": 380400,
+      "n": 4,
+      "drops": 3,
+      "observed": [
+        "base",
+        "vel_slow_hi",
+        "bmp_dy+38"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 288,
+      "ess": 15.8538281092689,
+      "rmse_mm": 63.856533950143984
+    },
+    {
+      "parent": 380401,
+      "n": 4,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 24,
+      "ess": 4.845676870475889,
+      "rmse_mm": 363.38499976340563
+    },
+    {
+      "parent": 380401,
+      "n": 4,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 24,
+      "ess": 6.484604225353296,
+      "rmse_mm": 283.4641510574157
+    },
+    {
+      "parent": 380401,
+      "n": 4,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 96,
+      "ess": 20.616847808342627,
+      "rmse_mm": 282.0195652280323
+    },
+    {
+      "parent": 380401,
+      "n": 4,
+      "drops": 2,
+      "observed": [
+        "base",
+        "bmp_dy+38"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 48,
+      "ess": 5.032788498060964,
+      "rmse_mm": 189.18076194375385
+    },
+    {
+      "parent": 380401,
+      "n": 4,
+      "drops": 2,
+      "observed": [
+        "base",
+        "bmp_dy+38"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 48,
+      "ess": 2.2046005242063873,
+      "rmse_mm": 158.0480666871269
+    },
+    {
+      "parent": 380401,
+      "n": 4,
+      "drops": 2,
+      "observed": [
+        "base",
+        "bmp_dy+38"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 192,
+      "ess": 12.283932937295527,
+      "rmse_mm": 257.96600877682505
+    },
+    {
+      "parent": 380401,
+      "n": 4,
+      "drops": 3,
+      "observed": [
+        "base",
+        "bmp_dy+38",
+        "bmp_dx-40"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 72,
+      "ess": 7.03396776884885,
+      "rmse_mm": 308.37290605826496
+    },
+    {
+      "parent": 380401,
+      "n": 4,
+      "drops": 3,
+      "observed": [
+        "base",
+        "bmp_dy+38",
+        "bmp_dx-40"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 72,
+      "ess": 6.8916815881543565,
+      "rmse_mm": 244.0438702639746
+    },
+    {
+      "parent": 380401,
+      "n": 4,
+      "drops": 3,
+      "observed": [
+        "base",
+        "bmp_dy+38",
+        "bmp_dx-40"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 288,
+      "ess": 25.66265606366233,
+      "rmse_mm": 242.96642159157972
+    },
+    {
+      "parent": 380402,
+      "n": 4,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 24,
+      "ess": 6.553170729444856,
+      "rmse_mm": 81.0470882454155
+    },
+    {
+      "parent": 380402,
+      "n": 4,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 24,
+      "ess": 4.016878890668547,
+      "rmse_mm": 134.0212712527031
+    },
+    {
+      "parent": 380402,
+      "n": 4,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 96,
+      "ess": 32.51956367751694,
+      "rmse_mm": 85.14779746212331
+    },
+    {
+      "parent": 380402,
+      "n": 4,
+      "drops": 2,
+      "observed": [
+        "base",
+        "bmp_dy+38"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 48,
+      "ess": 8.435843991653336,
+      "rmse_mm": 147.65170215408853
+    },
+    {
+      "parent": 380402,
+      "n": 4,
+      "drops": 2,
+      "observed": [
+        "base",
+        "bmp_dy+38"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 48,
+      "ess": 4.559435236901798,
+      "rmse_mm": 128.26038503017875
+    },
+    {
+      "parent": 380402,
+      "n": 4,
+      "drops": 2,
+      "observed": [
+        "base",
+        "bmp_dy+38"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 192,
+      "ess": 29.643766394815657,
+      "rmse_mm": 74.45096542528879
+    },
+    {
+      "parent": 380402,
+      "n": 4,
+      "drops": 3,
+      "observed": [
+        "base",
+        "bmp_dy+38",
+        "vel_slow_hi"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 72,
+      "ess": 5.256049628770859,
+      "rmse_mm": 143.13023627083058
+    },
+    {
+      "parent": 380402,
+      "n": 4,
+      "drops": 3,
+      "observed": [
+        "base",
+        "bmp_dy+38",
+        "vel_slow_hi"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 72,
+      "ess": 6.60929886144156,
+      "rmse_mm": 128.8759095647625
+    },
+    {
+      "parent": 380402,
+      "n": 4,
+      "drops": 3,
+      "observed": [
+        "base",
+        "bmp_dy+38",
+        "vel_slow_hi"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 288,
+      "ess": 30.629063598109983,
+      "rmse_mm": 131.48568364338732
+    },
+    {
+      "parent": 380403,
+      "n": 4,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 24,
+      "ess": 2.6132378314967415,
+      "rmse_mm": 102.1652653052126
+    },
+    {
+      "parent": 380403,
+      "n": 4,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 24,
+      "ess": 5.694221641420856,
+      "rmse_mm": 106.75729605155422
+    },
+    {
+      "parent": 380403,
+      "n": 4,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 96,
+      "ess": 26.31914493117314,
+      "rmse_mm": 69.20198000599319
+    },
+    {
+      "parent": 380403,
+      "n": 4,
+      "drops": 2,
+      "observed": [
+        "base",
+        "bmp_dx-40"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 48,
+      "ess": 2.3884609397623024,
+      "rmse_mm": 65.06325192050026
+    },
+    {
+      "parent": 380403,
+      "n": 4,
+      "drops": 2,
+      "observed": [
+        "base",
+        "bmp_dx-40"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 48,
+      "ess": 7.17850410202494,
+      "rmse_mm": 61.53186027987724
+    },
+    {
+      "parent": 380403,
+      "n": 4,
+      "drops": 2,
+      "observed": [
+        "base",
+        "bmp_dx-40"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 192,
+      "ess": 12.022343841305524,
+      "rmse_mm": 126.58701669840605
+    },
+    {
+      "parent": 380403,
+      "n": 4,
+      "drops": 3,
+      "observed": [
+        "base",
+        "bmp_dx-40",
+        "bmp_dy+38"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 72,
+      "ess": 4.854300807423412,
+      "rmse_mm": 96.71996652795345
+    },
+    {
+      "parent": 380403,
+      "n": 4,
+      "drops": 3,
+      "observed": [
+        "base",
+        "bmp_dx-40",
+        "bmp_dy+38"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 72,
+      "ess": 3.0812689919239458,
+      "rmse_mm": 121.18176401041923
+    },
+    {
+      "parent": 380403,
+      "n": 4,
+      "drops": 3,
+      "observed": [
+        "base",
+        "bmp_dx-40",
+        "bmp_dy+38"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 288,
+      "ess": 22.330153568307885,
+      "rmse_mm": 57.17263105495757
+    },
+    {
+      "parent": 380404,
+      "n": 4,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 24,
+      "ess": 1.9363683551005861,
+      "rmse_mm": 306.21655241398616
+    },
+    {
+      "parent": 380404,
+      "n": 4,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 24,
+      "ess": 5.305635582101366,
+      "rmse_mm": 200.42370218707143
+    },
+    {
+      "parent": 380404,
+      "n": 4,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 96,
+      "ess": 5.85769757182178,
+      "rmse_mm": 190.10755119026774
+    },
+    {
+      "parent": 380404,
+      "n": 4,
+      "drops": 2,
+      "observed": [
+        "base",
+        "vel_slow_hi"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 48,
+      "ess": 1.0327497282463385,
+      "rmse_mm": 143.57912656157873
+    },
+    {
+      "parent": 380404,
+      "n": 4,
+      "drops": 2,
+      "observed": [
+        "base",
+        "vel_slow_hi"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 48,
+      "ess": 2.8114027816241243,
+      "rmse_mm": 292.71729111654037
+    },
+    {
+      "parent": 380404,
+      "n": 4,
+      "drops": 2,
+      "observed": [
+        "base",
+        "vel_slow_hi"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 192,
+      "ess": 8.113201170147676,
+      "rmse_mm": 106.45625325545643
+    },
+    {
+      "parent": 380404,
+      "n": 4,
+      "drops": 3,
+      "observed": [
+        "base",
+        "vel_slow_hi",
+        "bmp_dy+38"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 72,
+      "ess": 2.128603998398952,
+      "rmse_mm": 259.6640600862102
+    },
+    {
+      "parent": 380404,
+      "n": 4,
+      "drops": 3,
+      "observed": [
+        "base",
+        "vel_slow_hi",
+        "bmp_dy+38"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 72,
+      "ess": 4.791768875708095,
+      "rmse_mm": 230.7322393106235
+    },
+    {
+      "parent": 380404,
+      "n": 4,
+      "drops": 3,
+      "observed": [
+        "base",
+        "vel_slow_hi",
+        "bmp_dy+38"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 288,
+      "ess": 4.903242190954693,
+      "rmse_mm": 113.80100778779308
+    },
+    {
+      "parent": 380405,
+      "n": 4,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 24,
+      "ess": 4.434462524412089,
+      "rmse_mm": 248.83429445596465
+    },
+    {
+      "parent": 380405,
+      "n": 4,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 24,
+      "ess": 1.4337659885030785,
+      "rmse_mm": 170.7333313542333
+    },
+    {
+      "parent": 380405,
+      "n": 4,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 96,
+      "ess": 13.228412788513396,
+      "rmse_mm": 222.0011654217146
+    },
+    {
+      "parent": 380405,
+      "n": 4,
+      "drops": 2,
+      "observed": [
+        "base",
+        "bmp_dx-40"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 48,
+      "ess": 5.411080509454151,
+      "rmse_mm": 211.4216163965247
+    },
+    {
+      "parent": 380405,
+      "n": 4,
+      "drops": 2,
+      "observed": [
+        "base",
+        "bmp_dx-40"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 48,
+      "ess": 1.0677661053654053,
+      "rmse_mm": 184.88147545340854
+    },
+    {
+      "parent": 380405,
+      "n": 4,
+      "drops": 2,
+      "observed": [
+        "base",
+        "bmp_dx-40"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 192,
+      "ess": 10.939808152692265,
+      "rmse_mm": 173.31187269257978
+    },
+    {
+      "parent": 380405,
+      "n": 4,
+      "drops": 3,
+      "observed": [
+        "base",
+        "bmp_dx-40",
+        "second_bumper_-1"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 72,
+      "ess": 5.415481903893674,
+      "rmse_mm": 271.86222656181013
+    },
+    {
+      "parent": 380405,
+      "n": 4,
+      "drops": 3,
+      "observed": [
+        "base",
+        "bmp_dx-40",
+        "second_bumper_-1"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 72,
+      "ess": 4.721449926855471,
+      "rmse_mm": 196.7057421400882
+    },
+    {
+      "parent": 380405,
+      "n": 4,
+      "drops": 3,
+      "observed": [
+        "base",
+        "bmp_dx-40",
+        "second_bumper_-1"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 288,
+      "ess": 6.671412295099254,
+      "rmse_mm": 252.17583533821897
+    },
+    {
+      "parent": 380406,
+      "n": 4,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 24,
+      "ess": 2.0091633316671045,
+      "rmse_mm": 135.78760055740204
+    },
+    {
+      "parent": 380406,
+      "n": 4,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 24,
+      "ess": 4.861221156488754,
+      "rmse_mm": 150.58546805854021
+    },
+    {
+      "parent": 380406,
+      "n": 4,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 96,
+      "ess": 12.264182713175117,
+      "rmse_mm": 149.8917883579317
+    },
+    {
+      "parent": 380406,
+      "n": 4,
+      "drops": 2,
+      "observed": [
+        "base",
+        "ramp_tilt-"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 48,
+      "ess": 1.2556971663342493,
+      "rmse_mm": 79.82685945457305
+    },
+    {
+      "parent": 380406,
+      "n": 4,
+      "drops": 2,
+      "observed": [
+        "base",
+        "ramp_tilt-"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 48,
+      "ess": 3.5477059975377836,
+      "rmse_mm": 123.57305566432814
+    },
+    {
+      "parent": 380406,
+      "n": 4,
+      "drops": 2,
+      "observed": [
+        "base",
+        "ramp_tilt-"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 192,
+      "ess": 3.9144218265728066,
+      "rmse_mm": 103.47479091565033
+    },
+    {
+      "parent": 380406,
+      "n": 4,
+      "drops": 3,
+      "observed": [
+        "base",
+        "ramp_tilt-",
+        "bmp_dy+38"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 72,
+      "ess": 4.9069653013589845,
+      "rmse_mm": 121.8071505417175
+    },
+    {
+      "parent": 380406,
+      "n": 4,
+      "drops": 3,
+      "observed": [
+        "base",
+        "ramp_tilt-",
+        "bmp_dy+38"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 72,
+      "ess": 3.763406460745576,
+      "rmse_mm": 86.05166465370209
+    },
+    {
+      "parent": 380406,
+      "n": 4,
+      "drops": 3,
+      "observed": [
+        "base",
+        "ramp_tilt-",
+        "bmp_dy+38"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 288,
+      "ess": 5.834742031371363,
+      "rmse_mm": 130.68457534290752
+    },
+    {
+      "parent": 380407,
+      "n": 4,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 24,
+      "ess": 4.995042455743181,
+      "rmse_mm": 119.17738086123711
+    },
+    {
+      "parent": 380407,
+      "n": 4,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 24,
+      "ess": 5.28464074313887,
+      "rmse_mm": 86.47612961751724
+    },
+    {
+      "parent": 380407,
+      "n": 4,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 96,
+      "ess": 14.158505633327168,
+      "rmse_mm": 92.77775279800598
+    },
+    {
+      "parent": 380407,
+      "n": 4,
+      "drops": 2,
+      "observed": [
+        "base",
+        "second_bumper_-1"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 48,
+      "ess": 3.180066953633735,
+      "rmse_mm": 73.5406836065508
+    },
+    {
+      "parent": 380407,
+      "n": 4,
+      "drops": 2,
+      "observed": [
+        "base",
+        "second_bumper_-1"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 48,
+      "ess": 2.456015935489493,
+      "rmse_mm": 80.5441412564935
+    },
+    {
+      "parent": 380407,
+      "n": 4,
+      "drops": 2,
+      "observed": [
+        "base",
+        "second_bumper_-1"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 192,
+      "ess": 19.736253094587397,
+      "rmse_mm": 82.01431558458015
+    },
+    {
+      "parent": 380407,
+      "n": 4,
+      "drops": 3,
+      "observed": [
+        "base",
+        "second_bumper_-1",
+        "bmp_dx-40"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 72,
+      "ess": 6.26449524195754,
+      "rmse_mm": 94.29792946334285
+    },
+    {
+      "parent": 380407,
+      "n": 4,
+      "drops": 3,
+      "observed": [
+        "base",
+        "second_bumper_-1",
+        "bmp_dx-40"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 72,
+      "ess": 3.1966295586243825,
+      "rmse_mm": 128.41787346319163
+    },
+    {
+      "parent": 380407,
+      "n": 4,
+      "drops": 3,
+      "observed": [
+        "base",
+        "second_bumper_-1",
+        "bmp_dx-40"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 288,
+      "ess": 11.611602935653568,
+      "rmse_mm": 75.01223738805677
+    },
+    {
+      "parent": 380600,
+      "n": 6,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 24,
+      "ess": 5.6103064316765705,
+      "rmse_mm": 101.37354015563567
+    },
+    {
+      "parent": 380600,
+      "n": 6,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 24,
+      "ess": 2.2048569787851573,
+      "rmse_mm": 131.55775541947435
+    },
+    {
+      "parent": 380600,
+      "n": 6,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 96,
+      "ess": 17.67607206709179,
+      "rmse_mm": 107.01584162350885
+    },
+    {
+      "parent": 380600,
+      "n": 6,
+      "drops": 2,
+      "observed": [
+        "base",
+        "vel_slow_hi"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 48,
+      "ess": 5.863995764055142,
+      "rmse_mm": 93.08712757938096
+    },
+    {
+      "parent": 380600,
+      "n": 6,
+      "drops": 2,
+      "observed": [
+        "base",
+        "vel_slow_hi"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 48,
+      "ess": 4.978108735021471,
+      "rmse_mm": 87.55677264835214
+    },
+    {
+      "parent": 380600,
+      "n": 6,
+      "drops": 2,
+      "observed": [
+        "base",
+        "vel_slow_hi"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 192,
+      "ess": 12.83344845934617,
+      "rmse_mm": 68.44761274331618
+    },
+    {
+      "parent": 380600,
+      "n": 6,
+      "drops": 3,
+      "observed": [
+        "base",
+        "vel_slow_hi",
+        "second_bumper_-1"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 72,
+      "ess": 5.360275848712876,
+      "rmse_mm": 141.69565459617678
+    },
+    {
+      "parent": 380600,
+      "n": 6,
+      "drops": 3,
+      "observed": [
+        "base",
+        "vel_slow_hi",
+        "second_bumper_-1"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 72,
+      "ess": 2.686934300735028,
+      "rmse_mm": 95.49304392198249
+    },
+    {
+      "parent": 380600,
+      "n": 6,
+      "drops": 3,
+      "observed": [
+        "base",
+        "vel_slow_hi",
+        "second_bumper_-1"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 288,
+      "ess": 17.767845211891583,
+      "rmse_mm": 62.494022254654446
+    },
+    {
+      "parent": 380601,
+      "n": 6,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 24,
+      "ess": 3.1403515585477435,
+      "rmse_mm": 132.33323600707604
+    },
+    {
+      "parent": 380601,
+      "n": 6,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 24,
+      "ess": 5.314427955579615,
+      "rmse_mm": 96.467289734655
+    },
+    {
+      "parent": 380601,
+      "n": 6,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 96,
+      "ess": 16.681241047089042,
+      "rmse_mm": 103.69370621267937
+    },
+    {
+      "parent": 380601,
+      "n": 6,
+      "drops": 2,
+      "observed": [
+        "base",
+        "bmp_dy+38"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 48,
+      "ess": 2.014685468319647,
+      "rmse_mm": 104.55706797448596
+    },
+    {
+      "parent": 380601,
+      "n": 6,
+      "drops": 2,
+      "observed": [
+        "base",
+        "bmp_dy+38"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 48,
+      "ess": 1.9516352070006078,
+      "rmse_mm": 174.05398481833572
+    },
+    {
+      "parent": 380601,
+      "n": 6,
+      "drops": 2,
+      "observed": [
+        "base",
+        "bmp_dy+38"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 192,
+      "ess": 6.785708290059502,
+      "rmse_mm": 70.10585305767917
+    },
+    {
+      "parent": 380601,
+      "n": 6,
+      "drops": 3,
+      "observed": [
+        "base",
+        "bmp_dy+38",
+        "ramp_tilt-"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 72,
+      "ess": 1.706642927408189,
+      "rmse_mm": 93.2778212655645
+    },
+    {
+      "parent": 380601,
+      "n": 6,
+      "drops": 3,
+      "observed": [
+        "base",
+        "bmp_dy+38",
+        "ramp_tilt-"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 72,
+      "ess": 1.981027010375943,
+      "rmse_mm": 84.39875505925366
+    },
+    {
+      "parent": 380601,
+      "n": 6,
+      "drops": 3,
+      "observed": [
+        "base",
+        "bmp_dy+38",
+        "ramp_tilt-"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 288,
+      "ess": 27.386046928792325,
+      "rmse_mm": 77.12090201790713
+    },
+    {
+      "parent": 380602,
+      "n": 6,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 24,
+      "ess": 1.8737960241559077,
+      "rmse_mm": 186.41443548734736
+    },
+    {
+      "parent": 380602,
+      "n": 6,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 24,
+      "ess": 4.0008236915963975,
+      "rmse_mm": 88.08570797309008
+    },
+    {
+      "parent": 380602,
+      "n": 6,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 96,
+      "ess": 9.107605995324633,
+      "rmse_mm": 109.60118746133597
+    },
+    {
+      "parent": 380602,
+      "n": 6,
+      "drops": 2,
+      "observed": [
+        "base",
+        "bmp_dy+38"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 48,
+      "ess": 2.5493251769518013,
+      "rmse_mm": 160.47726815751946
+    },
+    {
+      "parent": 380602,
+      "n": 6,
+      "drops": 2,
+      "observed": [
+        "base",
+        "bmp_dy+38"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 48,
+      "ess": 4.020231599372148,
+      "rmse_mm": 108.70378282289555
+    },
+    {
+      "parent": 380602,
+      "n": 6,
+      "drops": 2,
+      "observed": [
+        "base",
+        "bmp_dy+38"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 192,
+      "ess": 22.20302556479826,
+      "rmse_mm": 113.76899415057615
+    },
+    {
+      "parent": 380602,
+      "n": 6,
+      "drops": 3,
+      "observed": [
+        "base",
+        "bmp_dy+38",
+        "bmp_dx-40"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 72,
+      "ess": 6.34003494820228,
+      "rmse_mm": 125.28511934308675
+    },
+    {
+      "parent": 380602,
+      "n": 6,
+      "drops": 3,
+      "observed": [
+        "base",
+        "bmp_dy+38",
+        "bmp_dx-40"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 72,
+      "ess": 4.184009250150949,
+      "rmse_mm": 131.90559321901884
+    },
+    {
+      "parent": 380602,
+      "n": 6,
+      "drops": 3,
+      "observed": [
+        "base",
+        "bmp_dy+38",
+        "bmp_dx-40"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 288,
+      "ess": 20.459931102471625,
+      "rmse_mm": 85.07366020549107
+    },
+    {
+      "parent": 380603,
+      "n": 6,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 24,
+      "ess": 3.31807672413727,
+      "rmse_mm": 117.16715822699986
+    },
+    {
+      "parent": 380603,
+      "n": 6,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 24,
+      "ess": 3.321168911224063,
+      "rmse_mm": 68.83395500430477
+    },
+    {
+      "parent": 380603,
+      "n": 6,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 96,
+      "ess": 27.613490635595326,
+      "rmse_mm": 70.97960337976997
+    },
+    {
+      "parent": 380603,
+      "n": 6,
+      "drops": 2,
+      "observed": [
+        "base",
+        "bmp_dx-40"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 48,
+      "ess": 6.815568791350476,
+      "rmse_mm": 56.343206370056876
+    },
+    {
+      "parent": 380603,
+      "n": 6,
+      "drops": 2,
+      "observed": [
+        "base",
+        "bmp_dx-40"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 48,
+      "ess": 4.492306650330989,
+      "rmse_mm": 99.48847861175292
+    },
+    {
+      "parent": 380603,
+      "n": 6,
+      "drops": 2,
+      "observed": [
+        "base",
+        "bmp_dx-40"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 192,
+      "ess": 24.88536886286169,
+      "rmse_mm": 68.4260076458662
+    },
+    {
+      "parent": 380603,
+      "n": 6,
+      "drops": 3,
+      "observed": [
+        "base",
+        "bmp_dx-40",
+        "second_bumper_-1"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 72,
+      "ess": 4.661087203494007,
+      "rmse_mm": 117.36340857665479
+    },
+    {
+      "parent": 380603,
+      "n": 6,
+      "drops": 3,
+      "observed": [
+        "base",
+        "bmp_dx-40",
+        "second_bumper_-1"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 72,
+      "ess": 5.182106933877623,
+      "rmse_mm": 79.33760639758643
+    },
+    {
+      "parent": 380603,
+      "n": 6,
+      "drops": 3,
+      "observed": [
+        "base",
+        "bmp_dx-40",
+        "second_bumper_-1"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 288,
+      "ess": 12.98558411015306,
+      "rmse_mm": 57.71479063872977
+    },
+    {
+      "parent": 380604,
+      "n": 6,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 24,
+      "ess": 4.65358273472808,
+      "rmse_mm": 168.25465642336567
+    },
+    {
+      "parent": 380604,
+      "n": 6,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 24,
+      "ess": 1.3860693198301213,
+      "rmse_mm": 61.92252177479232
+    },
+    {
+      "parent": 380604,
+      "n": 6,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 96,
+      "ess": 12.505097874949241,
+      "rmse_mm": 161.41150410555483
+    },
+    {
+      "parent": 380604,
+      "n": 6,
+      "drops": 2,
+      "observed": [
+        "base",
+        "bmp_dx-40"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 48,
+      "ess": 1.401356740184126,
+      "rmse_mm": 192.03499754819526
+    },
+    {
+      "parent": 380604,
+      "n": 6,
+      "drops": 2,
+      "observed": [
+        "base",
+        "bmp_dx-40"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 48,
+      "ess": 3.8962042827307557,
+      "rmse_mm": 197.60331339336187
+    },
+    {
+      "parent": 380604,
+      "n": 6,
+      "drops": 2,
+      "observed": [
+        "base",
+        "bmp_dx-40"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 192,
+      "ess": 6.122070844855865,
+      "rmse_mm": 189.67501438270094
+    },
+    {
+      "parent": 380604,
+      "n": 6,
+      "drops": 3,
+      "observed": [
+        "base",
+        "bmp_dx-40",
+        "vel_fast_hi"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 72,
+      "ess": 4.064449063048812,
+      "rmse_mm": 133.4641375133912
+    },
+    {
+      "parent": 380604,
+      "n": 6,
+      "drops": 3,
+      "observed": [
+        "base",
+        "bmp_dx-40",
+        "vel_fast_hi"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 72,
+      "ess": 3.936714617428849,
+      "rmse_mm": 145.07733635258654
+    },
+    {
+      "parent": 380604,
+      "n": 6,
+      "drops": 3,
+      "observed": [
+        "base",
+        "bmp_dx-40",
+        "vel_fast_hi"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 288,
+      "ess": 11.593331516679546,
+      "rmse_mm": 181.13033539316237
+    },
+    {
+      "parent": 380605,
+      "n": 6,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 24,
+      "ess": 2.5929495003106546,
+      "rmse_mm": 186.38349162973046
+    },
+    {
+      "parent": 380605,
+      "n": 6,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 24,
+      "ess": 3.755556652263191,
+      "rmse_mm": 288.37682767336054
+    },
+    {
+      "parent": 380605,
+      "n": 6,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 96,
+      "ess": 7.896406607408056,
+      "rmse_mm": 178.46715368649635
+    },
+    {
+      "parent": 380605,
+      "n": 6,
+      "drops": 2,
+      "observed": [
+        "base",
+        "bmp_dy+38"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 48,
+      "ess": 3.3720382570111,
+      "rmse_mm": 204.51696383651606
+    },
+    {
+      "parent": 380605,
+      "n": 6,
+      "drops": 2,
+      "observed": [
+        "base",
+        "bmp_dy+38"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 48,
+      "ess": 3.597077695070937,
+      "rmse_mm": 140.01778263203497
+    },
+    {
+      "parent": 380605,
+      "n": 6,
+      "drops": 2,
+      "observed": [
+        "base",
+        "bmp_dy+38"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 192,
+      "ess": 11.27703191326664,
+      "rmse_mm": 162.28207848296495
+    },
+    {
+      "parent": 380605,
+      "n": 6,
+      "drops": 3,
+      "observed": [
+        "base",
+        "bmp_dy+38",
+        "second_bumper_-1"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 72,
+      "ess": 5.033221707217571,
+      "rmse_mm": 250.96901561945162
+    },
+    {
+      "parent": 380605,
+      "n": 6,
+      "drops": 3,
+      "observed": [
+        "base",
+        "bmp_dy+38",
+        "second_bumper_-1"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 72,
+      "ess": 4.989189710737099,
+      "rmse_mm": 218.80579767958145
+    },
+    {
+      "parent": 380605,
+      "n": 6,
+      "drops": 3,
+      "observed": [
+        "base",
+        "bmp_dy+38",
+        "second_bumper_-1"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 288,
+      "ess": 20.9570992312401,
+      "rmse_mm": 208.17583738993875
+    },
+    {
+      "parent": 380606,
+      "n": 6,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 24,
+      "ess": 1.1125842229954497,
+      "rmse_mm": 157.56874439158983
+    },
+    {
+      "parent": 380606,
+      "n": 6,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 24,
+      "ess": 1.168530673402756,
+      "rmse_mm": 153.30594010831211
+    },
+    {
+      "parent": 380606,
+      "n": 6,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 96,
+      "ess": 2.9408739267726074,
+      "rmse_mm": 178.3093534027832
+    },
+    {
+      "parent": 380606,
+      "n": 6,
+      "drops": 2,
+      "observed": [
+        "base",
+        "bmp_dx-40"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 48,
+      "ess": 1.9088580480883712,
+      "rmse_mm": 121.88696287344585
+    },
+    {
+      "parent": 380606,
+      "n": 6,
+      "drops": 2,
+      "observed": [
+        "base",
+        "bmp_dx-40"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 48,
+      "ess": 3.4980138665156226,
+      "rmse_mm": 99.18958143748148
+    },
+    {
+      "parent": 380606,
+      "n": 6,
+      "drops": 2,
+      "observed": [
+        "base",
+        "bmp_dx-40"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 192,
+      "ess": 7.256353154541308,
+      "rmse_mm": 81.74538293489428
+    },
+    {
+      "parent": 380606,
+      "n": 6,
+      "drops": 3,
+      "observed": [
+        "base",
+        "bmp_dx-40",
+        "ramp_tilt-"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 72,
+      "ess": 1.1027397581329814,
+      "rmse_mm": 137.66064881017854
+    },
+    {
+      "parent": 380606,
+      "n": 6,
+      "drops": 3,
+      "observed": [
+        "base",
+        "bmp_dx-40",
+        "ramp_tilt-"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 72,
+      "ess": 4.223072819227822,
+      "rmse_mm": 131.88528492243103
+    },
+    {
+      "parent": 380606,
+      "n": 6,
+      "drops": 3,
+      "observed": [
+        "base",
+        "bmp_dx-40",
+        "ramp_tilt-"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 288,
+      "ess": 5.106497711173294,
+      "rmse_mm": 75.40123348815368
+    },
+    {
+      "parent": 380607,
+      "n": 6,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 24,
+      "ess": 5.699125934824813,
+      "rmse_mm": 316.75674864072664
+    },
+    {
+      "parent": 380607,
+      "n": 6,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 24,
+      "ess": 4.417975794018257,
+      "rmse_mm": 163.32591383171194
+    },
+    {
+      "parent": 380607,
+      "n": 6,
+      "drops": 1,
+      "observed": [
+        "base"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 96,
+      "ess": 20.467859362408003,
+      "rmse_mm": 201.77516630226913
+    },
+    {
+      "parent": 380607,
+      "n": 6,
+      "drops": 2,
+      "observed": [
+        "base",
+        "bmp_dx-40"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 48,
+      "ess": 3.8427156404182576,
+      "rmse_mm": 260.36210133485844
+    },
+    {
+      "parent": 380607,
+      "n": 6,
+      "drops": 2,
+      "observed": [
+        "base",
+        "bmp_dx-40"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 48,
+      "ess": 2.9484656208692095,
+      "rmse_mm": 294.3061422614978
+    },
+    {
+      "parent": 380607,
+      "n": 6,
+      "drops": 2,
+      "observed": [
+        "base",
+        "bmp_dx-40"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 192,
+      "ess": 25.156044750454438,
+      "rmse_mm": 245.6572933871758
+    },
+    {
+      "parent": 380607,
+      "n": 6,
+      "drops": 3,
+      "observed": [
+        "base",
+        "bmp_dx-40",
+        "vel_slow_hi"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "original",
+      "budget": 24,
+      "particle_drops": 72,
+      "ess": 2.5792352498387014,
+      "rmse_mm": 325.6373659552098
+    },
+    {
+      "parent": 380607,
+      "n": 6,
+      "drops": 3,
+      "observed": [
+        "base",
+        "bmp_dx-40",
+        "vel_slow_hi"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 24,
+      "particle_drops": 72,
+      "ess": 6.362707507480549,
+      "rmse_mm": 160.6768251413073
+    },
+    {
+      "parent": 380607,
+      "n": 6,
+      "drops": 3,
+      "observed": [
+        "base",
+        "bmp_dx-40",
+        "vel_slow_hi"
+      ],
+      "scored": [
+        "bmp_dx-20_dy+25",
+        "vel_slow_lo"
+      ],
+      "proposal": "half_prior",
+      "budget": 96,
+      "particle_drops": 288,
+      "ess": 16.634577748089438,
+      "rmse_mm": 198.21105244298917
+    }
+  ]
+}

@@ -80,6 +80,18 @@ def main():
         elif kind == "abduction-smc-active-v1":
             from .abduction_smc_figures import draw
             result = draw(args.output)
+        elif kind == "world-solver-audit-v1":
+            from .structural_figures import draw_solver
+            result = draw_solver(args.output)
+        elif kind == "world-particle-audit-v1":
+            from .structural_figures import draw_particles
+            result = draw_particles(args.output)
+        elif kind == "structural-repairs-v1":
+            from .structural_figures import draw_repairs
+            result = draw_repairs(args.output)
+        elif kind in ("structural-generalization-v1", "structural-generalization-v2", "structural-full-mass-v1"):
+            from .structural_figures import draw
+            result = draw(args.output)
         elif kind == "impact-decoder-v1":
             from .impact_report import draw
             result = draw(args.output)

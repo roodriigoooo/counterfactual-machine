@@ -37,6 +37,7 @@ GEMINI.md
 !/docs/figures/learning-from-edits.svg
 !/docs/figures/contact-probability.svg
 !/docs/figures/hidden-physics-abduction.svg
+!/docs/figures/multi-disk-inference.svg
 
 # Generated training data and local experiment runs
 /data/
@@ -132,3 +133,35 @@ GEMINI.md
 !/artifacts/abduction-smc-active/abduction-smc.svg
 !/artifacts/abduction-smc-active/abduction-active-probe.png
 !/artifacts/abduction-smc-active/abduction-active-probe.svg
+
+!/artifacts/structural-full-mass-final/
+/artifacts/structural-full-mass-final/*
+!/artifacts/structural-full-mass-final/results.json
+!/artifacts/structural-full-mass-final/report-kind.json
+!/artifacts/structural-full-mass-final/*.png
+!/artifacts/structural-full-mass-final/*.svg
+!/artifacts/structural-full-mass-final/training.json
+!/artifacts/structural-full-mass-final/seed-*/
+/artifacts/structural-full-mass-final/seed-*/*
+!/artifacts/structural-full-mass-final/seed-*/entity_abducer.pt
+
+!/artifacts/world-solver-audit/
+/artifacts/world-solver-audit/*
+!/artifacts/world-solver-audit/results.json
+!/artifacts/world-solver-audit/report-kind.json
+!/artifacts/world-solver-audit/*.png
+!/artifacts/world-solver-audit/*.svg
+
+!/artifacts/structural-full-mass-repairs/
+/artifacts/structural-full-mass-repairs/*
+!/artifacts/structural-full-mass-repairs/results.json
+!/artifacts/structural-full-mass-repairs/report-kind.json
+!/artifacts/structural-full-mass-repairs/*.png
+!/artifacts/structural-full-mass-repairs/*.svg
+
+!/artifacts/full-mass-particle-audit/
+/artifacts/full-mass-particle-audit/*
+!/artifacts/full-mass-particle-audit/results.json
+!/artifacts/full-mass-particle-audit/report-kind.json
+!/artifacts/full-mass-particle-audit/*.png
+!/artifacts/full-mass-particle-audit/*.svg

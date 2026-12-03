@@ -1,0 +1,13 @@
+{
+  "protocol": "structural-repairs-v1",
+  "model_dir": "artifacts/structural-generalization-v2",
+  "model_seed": 0,
+  "calibration_start": 350000,
+  "evaluation_start": 360000,
+  "parents_per_size": 24,
+  "body_counts": [4, 5, 6],
+  "goal_m": 0.18,
+  "alpha": 0.10,
+  "tolerance": {"position_m": 0.002, "angle_rad": 0.012, "velocity_m_s": 0.015},
+  "cost_units": {"position_m": 0.04, "angle_rad": 0.24, "velocity_m_s": 0.30}
+}

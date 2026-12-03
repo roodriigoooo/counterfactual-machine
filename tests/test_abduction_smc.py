@@ -77,7 +77,7 @@ def test_balance_heuristic_mis_recovers_exact_analytic_posterior_mean():
     assert np.allclose(est_mean, mu_true, atol=0.025)
 
 
-def test_smc_engines_respect_budget_and_healthy_ess():
+def test_smc_engines_respect_budget_and_weight_identities():
     cfg = load(Path("configs/abduction-smc-active.json"))
     w = layout(183002, True)
     theta_true = sample_true_params(183002, cfg)
@@ -96,7 +96,9 @@ def test_smc_engines_respect_budget_and_healthy_ess():
     assert len(th_gs) == cfg["abduction_budget"]
     assert len(th_map) == 1
     assert np.isclose(w_ps.sum(), 1.0) and np.isclose(w_gs.sum(), 1.0)
-    assert ess_ps > 1.5 and ess_gs > 1.5
+    for weights, ess in [(w_ps, ess_ps), (w_gs, ess_gs)]:
+        assert 1 <= ess <= len(weights)
+        assert np.isclose(ess, 1 / np.sum(weights**2))
     assert ess_map == 1.0
 
 

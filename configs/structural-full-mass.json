@@ -1,0 +1,28 @@
+{
+  "protocol": "structural-full-mass-v1",
+  "description": "Fresh all-mass pilot. No mass anchor. Explicit obstacle roles, incident relative velocity and post-impact residual magnitude. Train on 2–3 disks, test through 6.",
+  "splits": {
+    "fit_per_n": {"2": 96, "3": 96},
+    "val_per_n": {"2": 12, "3": 12},
+    "cal_per_n": {"2": 32, "3": 32},
+    "test_per_n": {"2": 16, "3": 16, "4": 16, "5": 16, "6": 16}
+  },
+  "seed_offsets": {"fit": 400000, "val": 410000, "cal": 420000, "test": 430000},
+  "prior": {
+    "gravity_scale": [0.8, 1.2], "air_drag": [0.0, 0.5],
+    "mass": [0.45, 2.2], "restitution": [0.45, 0.95], "friction": [0.05, 0.55],
+    "striker_mass": null
+  },
+  "sigma_obs_m": 0.004,
+  "gnn_seeds": [0, 1, 2],
+  "contact_features": true,
+  "hidden": 64, "mp_rounds": 3,
+  "epochs": 40, "batch_size": 16, "lr": 0.0018, "weight_decay": 0.0001,
+  "multi_drop_train_prob": 0.5,
+  "abduction_budget": 24, "smc_round1_particles": 12, "smc_round2_particles": 12,
+  "defensive_prior_weight_r1": 0.08, "defensive_prior_weight_r2": 0.12,
+  "proposal_inflate": 1.05, "rollout_particles": 8,
+  "tau_grid": [0.055, 0.08, 0.115, 0.155, 0.2, 0.26], "target_ess_min": 4.5,
+  "conformal_alpha": 0.1, "bootstrap_draws": 2000, "verify_3840_per_n": 4,
+  "scoring_indices": [2, 4, 6, 8, 10, 12, 14]
+}

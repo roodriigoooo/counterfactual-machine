@@ -1,0 +1,94 @@
+{
+  "protocol": "structural-generalization-v2",
+  "description": "Typed static, dynamic and event nodes. Matched prior targets, disjoint probe and scoring edits.",
+  "splits": {
+    "fit_per_n": {
+      "2": 180,
+      "3": 180
+    },
+    "val_per_n": {
+      "2": 24,
+      "3": 24
+    },
+    "cal_per_n": {
+      "2": 32,
+      "3": 32
+    },
+    "test_per_n": {
+      "2": 32,
+      "3": 32,
+      "4": 32,
+      "5": 32
+    }
+  },
+  "seed_offsets": {
+    "fit": 250000,
+    "val": 310000,
+    "cal": 320000,
+    "test": 330000
+  },
+  "prior": {
+    "gravity_scale": [
+      0.8,
+      1.2
+    ],
+    "air_drag": [
+      0.0,
+      0.5
+    ],
+    "mass": [
+      0.45,
+      2.2
+    ],
+    "restitution": [
+      0.45,
+      0.95
+    ],
+    "friction": [
+      0.05,
+      0.55
+    ],
+    "striker_mass": 1.0
+  },
+  "sigma_obs_m": 0.004,
+  "gnn_seeds": [
+    0,
+    1,
+    2
+  ],
+  "hidden": 64,
+  "mp_rounds": 3,
+  "epochs": 70,
+  "batch_size": 16,
+  "lr": 0.0018,
+  "weight_decay": 0.0001,
+  "multi_drop_train_prob": 0.5,
+  "abduction_budget": 24,
+  "smc_round1_particles": 12,
+  "smc_round2_particles": 12,
+  "defensive_prior_weight_r1": 0.08,
+  "defensive_prior_weight_r2": 0.12,
+  "proposal_inflate": 1.05,
+  "rollout_particles": 8,
+  "tau_grid": [
+    0.055,
+    0.08,
+    0.115,
+    0.155,
+    0.2,
+    0.26
+  ],
+  "target_ess_min": 4.5,
+  "conformal_alpha": 0.1,
+  "bootstrap_draws": 2000,
+  "verify_3840_per_n": 4,
+  "scoring_indices": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14
+  ]
+}
