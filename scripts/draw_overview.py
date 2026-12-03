@@ -1,4 +1,4 @@
-"""Render the README diagrams from the published gallery and held-out relay records."""
+"""Render the README diagrams from published experiment records."""
 
 import json
 from pathlib import Path
@@ -486,6 +486,71 @@ def abduction():
     )
 
 
+def structural():
+    """Trace a measured four-disk release into the variable-size inference model."""
+    study = read("artifacts/structural-full-mass-final/results.json")
+    gallery = study["galleries"]["ood_n4"]
+    fig, ax = canvas(296)
+    label(ax, 24, 22, "How the same encoder handles two disks or six", 21, align="left")
+    ax.plot([24, 936], [44, 44], color="#dbe3e1", lw=0.8)
+    for x, title in [(24, "Observed release"), (284, "Local contact graph"), (531, "Hidden physics"), (766, "Try an unseen edit")]:
+        label(ax, x, 65, title, 15, align="left")
+
+    # Use one scale for both axes, including the radii. Dots are actual noisy observations.
+    def on_page(xy):
+        return np.array([132, 211]) + np.asarray(xy) * [104, -104]
+
+    for seg in gallery["segments"]:
+        xy = on_page([seg["a"], seg["b"]])
+        ax.plot(*xy.T, color=LINE, lw=1.5, solid_capstyle="round")
+    for bumper in gallery["bumpers"]:
+        ax.add_patch(Circle(on_page(bumper["pos"]), 104 * bumper["r"], fc="#f0d1b1", ec=CORAL))
+    observations = np.asarray(gallery["base_obs_xy"])
+    for i, color in enumerate([BLUE, TEAL, VIOLET, CORAL]):
+        xy = on_page(observations[:, i])
+        ax.scatter(*xy.T, s=3.5, color=color, alpha=0.70)
+        start = on_page(gallery["base_gt_xy"][0][i])
+        ax.add_patch(Circle(start, 104 * gallery["radii"][i], fc=color, ec="white", lw=0.65))
+    label(ax, 130, 233, f"Noisy tracks · scene {gallery['seed']}", 11.5, SLATE)
+    arrow(ax, 239, 147, 271, 147)
+
+    # Show two possible event neighborhoods, rather than inferred event labels for this release.
+    for y, other, tint, edge in [(117, "disk", "#e4eff7", BLUE), (171, "ramp", "#f7e9da", CORAL)]:
+        ax.plot([306, 418], [y, y], color=LINE, lw=1.4, zorder=0)
+        ax.add_patch(Circle((306, y), 16, fc="#e4eff7", ec=BLUE))
+        label(ax, 306, y, "disk", 10)
+        ax.add_patch(Polygon([(363, y-15), (382, y), (363, y+15), (344, y)], fc="#deeee7", ec=TEAL))
+        label(ax, 363, y, "hit", 10)
+        if other == "disk":
+            ax.add_patch(Circle((418, y), 16, fc=tint, ec=edge))
+        else:
+            ax.add_patch(Rectangle((396, y-13), 44, 26, fc=tint, ec=edge))
+        label(ax, 418, y, other, 10)
+    label(ax, 363, 209, "Two contact types", 11.5, SLATE)
+    label(ax, 363, 233, "Shared rule at each event", 11.5, SLATE)
+    arrow(ax, 450, 147, 517, 147)
+    label(ax, 484, 124, "pool", 11, SLATE)
+
+    for y, name, params, edge, fill in [
+        (119, "Each disk", "mass, bounce, friction", BLUE, "#eef4f8"),
+        (178, "Whole scene", "gravity scale, air drag", TEAL, "#edf5f1"),
+    ]:
+        ax.add_patch(Rectangle((530, y-24), 156, 48, fc=fill, ec=edge, lw=0.9))
+        label(ax, 608, y-7, name, 13, edge)
+        label(ax, 608, y+10, params, 11)
+    label(ax, 609, 233, "Block Gaussian proposal", 10.8, SLATE)
+    arrow(ax, 694, 147, 755, 147)
+    label(ax, 724, 124, "sample", 11, SLATE)
+    label(ax, 767, 117, "Fit 24 particles to", 14, align="left")
+    label(ax, 767, 138, "the observed tracks.", 14, align="left")
+    label(ax, 767, 175, "Average the predicted", 14, align="left")
+    label(ax, 767, 196, "paths by particle weight.", 14, align="left")
+
+    ax.plot([24, 936], [250, 250], color="#dbe3e1", lw=0.8)
+    label(ax, 24, 274, "With a second drop, the same encoder pools each disk’s evidence across both releases.", 13, align="left")
+    save(fig, "multi-disk-inference", "One observed four-disk release, two schematic contact types, shared parameter heads and particle-based prediction.")
+
+
 if __name__ == "__main__":
     style()
     plt.rcParams.update(
@@ -494,3 +559,4 @@ if __name__ == "__main__":
     learning()
     contact()
     abduction()
+    structural()
