@@ -26,6 +26,12 @@ def main():
     evaluation.add_argument("--output", type=Path, default=Path("artifacts/pilot"))
     evaluation.add_argument("--parents", type=int, default=16)
     evaluation.add_argument("--baseline-guard", action="store_true", help="use verified original outcome as separate decision evidence")
+    repair = sub.add_parser("repair", help="try one calibrated multi-disk repair and render the result")
+    repair.add_argument("--parent", type=int, default=560105)
+    repair.add_argument("--disks", type=int, choices=(4, 5, 6), default=4)
+    repair.add_argument("--decoder", choices=("direct", "ranked"), default="direct",
+                        help="direct launch forecast or a learned distribution of worst-case excursion")
+    repair.add_argument("--output", type=Path)
     figures = sub.add_parser("figures", help="export PNG, SVG and PDF from raw results")
     figures.add_argument("--output", type=Path, default=Path("artifacts/pilot"))
     serve = sub.add_parser("serve", help="start the local editor and replay interface")
@@ -56,7 +62,14 @@ def main():
         from .models import load_predictor
         result = evaluate(args.data, args.checkpoint, args.output, args.parents,
                           predictor_override=load_predictor(args.checkpoint), use_baseline=args.baseline_guard)
+    elif args.command == "repair":
+        if args.decoder == "ranked":
+            from .rank_policy import run
+        else:
+            from .launch_policy import run
+        result = run(args.parent, args.disks, args.output)
     elif args.command == "figures":
+        from .factor_figures import draw as draw_inference, renderers as inference_renderers
         marker = args.output/"report-kind.json"
         kind = json.loads(marker.read_text()).get("kind") if marker.exists() else None
         if kind == "competition-scenes-v2":
@@ -80,6 +93,8 @@ def main():
         elif kind == "abduction-smc-active-v1":
             from .abduction_smc_figures import draw
             result = draw(args.output)
+        elif kind in inference_renderers():
+            result = draw_inference(args.output)
         elif kind == "world-solver-audit-v1":
             from .structural_figures import draw_solver
             result = draw_solver(args.output)

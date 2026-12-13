@@ -1,0 +1,21 @@
+{
+  "protocol": "collision-factors-v1",
+  "source": "artifacts/structural-full-mass-final",
+  "seeds": [0, 1, 2],
+  "fit": {"start": 400000, "sizes": [2, 3], "per_size": 96},
+  "val": {"start": 520000, "sizes": [2, 3], "per_size": 80},
+  "development": {"start": 530000, "sizes": [4, 5, 6], "per_size": 12},
+  "test": {"start": 540000, "sizes": [4, 5, 6], "per_size": 64},
+  "hidden": 24,
+  "epochs": 80,
+  "batch_size": 64,
+  "lr": 0.004,
+  "adversarial_weight": 0.4,
+  "mass_cells": 64,
+  "prior_draws": 6,
+  "particles": 24,
+  "keep": 8,
+  "temperature": 0.155,
+  "scored_indices": [2, 4, 6, 8, 10, 12, 14],
+  "bootstrap_draws": 5000
+}

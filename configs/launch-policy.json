@@ -1,0 +1,59 @@
+{
+  "protocol": "factor-repairs-v1",
+  "source_sha256": {
+    "protocol.json": "46de9a0f07b145968d17e5771f20a2a3e169f67030c3230fd739b3f37225cd20",
+    "bounds.json": "e614f95fbae7beab1b4e73ab7ecd1c2aa63716bd99ced6b695a20ee838a02211"
+  },
+  "inference": {
+    "sigma": 0.004,
+    "prior": {
+      "gravity_scale": [
+        0.8,
+        1.2
+      ],
+      "air_drag": [
+        0.0,
+        0.5
+      ],
+      "mass": [
+        0.45,
+        2.2
+      ],
+      "restitution": [
+        0.45,
+        0.95
+      ],
+      "friction": [
+        0.05,
+        0.55
+      ],
+      "striker_mass": null
+    },
+    "particles": 24,
+    "keep": 8,
+    "temperature": 0.155
+  },
+  "alpha": 0.1,
+  "tolerance": {
+    "position_m": 0.002,
+    "angle_rad": 0.012,
+    "velocity_m_s": 0.015
+  },
+  "cost_units": {
+    "position_m": 0.04,
+    "angle_rad": 0.24,
+    "velocity_m_s": 0.3
+  },
+  "spread_floor_m": 0.008,
+  "goal_m": 0.18,
+  "reference_hz": [
+    1920,
+    3840
+  ],
+  "selected": {
+    "4": 1.6007564161031302,
+    "5": 1.7276881126628199,
+    "6": 1.869458213964322
+  },
+  "calibration_per_size": 96
+}

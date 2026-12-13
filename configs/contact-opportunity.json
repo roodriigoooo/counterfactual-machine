@@ -1,0 +1,11 @@
+{
+  "protocol": "contact-opportunity-v1",
+  "settings": "configs/launch-policy.json",
+  "start": 650000,
+  "sizes": [2, 3, 4, 5, 6],
+  "per_size": 240,
+  "seeds": [73101, 73102, 73103],
+  "samples": 1024,
+  "score_draws": 4096,
+  "bootstrap_draws": 10000
+}

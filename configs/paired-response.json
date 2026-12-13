@@ -1,0 +1,15 @@
+{
+  "protocol": "paired-response-v1",
+  "policy": "configs/launch-policy.json",
+  "seeds": [0, 1, 2],
+  "calibration_start": 630000,
+  "evaluation_start": 640000,
+  "sizes": [4, 5, 6],
+  "failures_per_size": 96,
+  "screen_limit": 800,
+  "equal_quota_per_size": 10,
+  "unchanged_m": 1e-8,
+  "shrink_m": 0.008,
+  "bootstrap_draws": 10000,
+  "primary": "projection-direct"
+}

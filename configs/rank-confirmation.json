@@ -1,0 +1,8 @@
+{
+  "protocol": "rank-confirmation-v1",
+  "evaluation_start": 780000,
+  "screen_limit": 1000,
+  "failures_per_size": 96,
+  "false_budget": 0.025,
+  "bootstrap_draws": 10000
+}

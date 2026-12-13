@@ -1,0 +1,22 @@
+{
+  "protocol": "route-decisions-v1",
+  "policy": "configs/launch-policy.json",
+  "training": "artifacts/response-ranks/training.json",
+  "sizes": [4, 5, 6],
+  "seeds": [0, 1, 2],
+  "scrambles": [73101, 73102, 73103],
+  "samples": 1024,
+  "calibration_start": 720000,
+  "evaluation_start": 750000,
+  "screen_limit": 6000,
+  "calibration_per_size": 64,
+  "evaluation_per_size": 96,
+  "equal_quota_per_size": 10,
+  "unchanged_m": 1e-8,
+  "shrink_m": 0.008,
+  "drift_m": 0.08,
+  "bootstrap_draws": 10000,
+  "primary": "continued-nullable",
+  "observation_frames": 121,
+  "null_family_alpha": 0.05
+}

@@ -47,11 +47,13 @@ def tempered_world_log_likelihood(
     scale_by_sqrt_m: bool = True,
     striker_mass: float | None = None,
     hz: int = 1920,
+    striker_prefix_stops: tuple[int, ...] | None = None,
 ) -> np.ndarray:
     """Scale-invariant tempered Gaussian log-likelihood over M >= 1 observed drops on an N-body world.
 
     The loss sums body errors and averages over frames. Scaling by sqrt(M) also averages over
-    drops. ESS depends on the data and proposal.
+    drops. Optional prefix stops omit positions already used by the launch
+    likelihood, retaining the full-frame normalization for a common temperature.
     """
     if not observations or tau_1 <= 0:
         raise ValueError("Expected observed drops and a positive temperature")
@@ -72,6 +74,13 @@ def tempered_world_log_likelihood(
     obs_stack = np.stack([obs for _, obs in observations], axis=0)  # (M, T, N, 2)
 
     sq_dist = ((paths - obs_stack[None, ...]) ** 2).sum(axis=-1)  # (K, M, T, N)
+    if striker_prefix_stops is not None:
+        if len(striker_prefix_stops) != m:
+            raise ValueError("Expected one launch prefix per observation")
+        for j, stop in enumerate(striker_prefix_stops):
+            if not 0 <= stop <= sq_dist.shape[2]:
+                raise ValueError("Launch prefix outside the observed frames")
+            sq_dist[:, j, :stop, 0] = 0.0
     # Average over frames T, SUM over bodies N so stationary resting bodies never dilute moving-body signal!
     body_sum_mse = sq_dist.mean(axis=2).sum(axis=2)  # (K, M)
     tau_eff = tau_1 * math.sqrt(float(m)) if scale_by_sqrt_m else tau_1

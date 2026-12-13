@@ -1,0 +1,15 @@
+{
+  "protocol": "factor-repairs-v1",
+  "directory": "artifacts/collision-factors",
+  "task": "configs/structural-full-mass-repairs.json",
+  "seeds": [0, 1, 2],
+  "calibration_start": 550000,
+  "evaluation_start": 560000,
+  "sizes": [4, 5, 6],
+  "failures_per_size": 96,
+  "screen_limit": 800,
+  "ridge_m": 0.04,
+  "spread_floor_m": 0.008,
+  "quota_fractions": [0.05, 0.10, 0.20, 0.30, 0.40, 0.50],
+  "bootstrap_draws": 5000
+}

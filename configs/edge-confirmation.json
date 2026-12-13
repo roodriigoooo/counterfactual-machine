@@ -1,0 +1,9 @@
+{
+  "protocol": "edge-confirmation-v1",
+  "predictive": "artifacts/predictive-weights",
+  "one_drop": {"start": 610000, "sizes": [4, 5, 6], "per_size": 64},
+  "two_drops": {"start": 620000, "sizes": [4, 5, 6], "per_size": 64},
+  "noise_multipliers": [0.75, 1, 1.25, 1.5, 2, 3, 4],
+  "trust": [0.25, 0.5, 0.75, 0.9, 0.95, 0.99, 1.0],
+  "draws": 10000
+}

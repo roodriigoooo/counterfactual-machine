@@ -1,0 +1,9 @@
+{
+  "protocol": "predictive-weights-v1",
+  "directory": "artifacts/collision-factors",
+  "bandwidths_m": [0.015, 0.035, 0.075, 0.155, 0.32],
+  "ridge_mm": [0.0001, 0.01, 0.1, 1.0, 10.0],
+  "seed_offset": 12000000,
+  "test": {"start": 570000, "sizes": [4, 5, 6], "per_size": 64},
+  "transfer": {"start": 580000, "sizes": [4, 5, 6], "per_size": 32}
+}
