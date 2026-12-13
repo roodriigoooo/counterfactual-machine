@@ -1,4 +1,4 @@
-"""Render the README diagrams from published experiment records."""
+"""Render the README diagrams from published records and the portable repair policy."""
 
 import json
 from pathlib import Path
@@ -551,6 +551,234 @@ def structural():
     save(fig, "multi-disk-inference", "One observed four-disk release, two schematic contact types, shared parameter heads and particle-based prediction.")
 
 
+def _plate(title, parent, height):
+    fig, ax = canvas(height)
+    label(ax, 24, 22, title, 21, align="left")
+    label(ax, 936, 24, f"Scene {parent}", 12, SLATE, "right")
+    ax.plot([24, 936], [44, 44], color="#dbe3e1", lw=0.8)
+    return fig, ax
+
+
+def _drop(ax, world, tracks, cx, floor, scale, *, noisy=False, shift=(0, 0)):
+    """Keep the walls, disks and bumper displacement on one physical scale."""
+    def page(xy):
+        return np.array([cx, floor]) + np.asarray(xy) * [scale, -scale]
+
+    for s in world["segments"]:
+        ax.plot(*page([s["a"], s["b"]]).T, color=LINE, lw=1.45, solid_capstyle="round")
+    for b in world["bumpers"]:
+        center = np.array(b["position"])
+        if b["id"] == "bumper_1":
+            center += shift
+        ax.add_patch(Circle(page(center), scale * b["radius"], fc="#f0d1b1", ec=CORAL, lw=1))
+    for i, (body, color) in enumerate(zip(world["bodies"], (BLUE, VIOLET, VIOLET, TEAL), strict=True)):
+        xy = page(tracks[:, i])
+        if noisy:
+            ax.scatter(*xy.T, s=4, color=color, alpha=0.7, lw=0)
+        else:
+            ax.plot(*xy.T, color=color, lw=1.6, solid_capstyle="round")
+        ax.add_patch(Circle(page(body["position"]), scale * body["radius"], fc=color, ec="white", lw=0.6, zorder=4))
+    return page
+
+
+def repair_example():
+    """Reuse the matching CLI record or reproduce the example in memory."""
+    from counterfactual.rank_policy import trial
+
+    policy = read("configs/rank-policy.json")
+    path = ROOT / "artifacts/ranked-worlds-560105-4/results.json"
+    record = read(path) if path.is_file() else {}
+    if (record.get("parent"), record.get("n"), record.get("policy")) != (560105, 4, policy):
+        record = trial(560105, 4, policy)
+    if record["status"] != "verified" or record["decision"]["selection"] != 7:
+        raise ValueError("Scene 560105 no longer verifies the illustrated second bumper edit")
+    return record
+
+
+def reading_motion(record):
+    """Follow the striker in the original drop, before the diagnostic probe."""
+    from counterfactual.launch_inference import (
+        _free,
+        _impact,
+        flight_window,
+        infer_launch,
+    )
+    from counterfactual.structural_repairs import make_layout
+
+    world, probes, _ = make_layout(record["parent"], record["n"])
+    xy = np.asarray(record["observations"][0])
+    cfg = record["policy"]["inference"]
+    flight = flight_window(world, probes[0], xy, cfg["sigma"])
+    fit = infer_launch(world, [(probes[0], xy)], cfg["prior"], cfg["sigma"])
+    g, d = (fit.weights @ fit.points[:, :2])[:, None]
+    tick, normal, tangent, *_ = _impact(flight, g, d, 1920)
+    arc = _free(flight, np.arange(tick[0] + 1), g, d, 1920)
+    fig, ax = _plate("What can we learn from one noisy drop?", record["parent"], 298)
+    label(ax, 131, 66, "What we see", 15)
+    page = _drop(ax, record["world"], xy, 131, 230, 114, noisy=True)
+    pair = [3, 0]
+    contact = xy[48, pair]
+
+    # Match the three enlargements to locations on the observed path.
+    for letter, color, anchor, badge, x, title in [
+        ("A", BLUE, xy[8, 0], (153, 104), 319, "Free flight"),
+        ("B", CORAL, arc[-1], (214, 165), 537, "First bounce"),
+        ("C", TEAL, contact.mean(0), (156, 216), 768, "Two disks meet"),
+    ]:
+        ax.plot(*np.array([badge, page(anchor)]).T, color=color, lw=0.75, zorder=1)
+        for center in [badge, (x, 66)]:
+            ax.add_patch(Circle(center, 9, fc="white", ec=color, lw=0.9, zorder=3))
+            label(ax, *center, letter, 11, color, zorder=4)
+        label(ax, x + 16, 66, title, 15, align="left")
+
+    # Fit the flight to positions, not finite differences of the noisy track.
+    def zoom(p):
+        return [423, 101] + (p - arc[0]) * [315, -315]
+
+    ax.plot(*zoom(arc[:-16]).T, color=BLUE, ls="--", lw=1.5)
+    ax.scatter(*zoom(xy[:flight.impact_frame, 0]).T, s=17, fc="white", ec=BLUE, lw=1, zorder=3)
+    arrow(ax, *zoom(arc[-23]), *zoom(arc[-1]), BLUE)
+    pos = zoom(arc[9 * 32])
+    arrow(ax, *pos, pos[0], pos[1] + 58, VIOLET)
+    label(ax, pos[0] + 6, pos[1] + 45, "gravity", 12, VIOLET, "left")
+    direction = zoom(arc[9 * 32 - 1]) - pos
+    tail = pos - [23, 7]
+    ax.plot(*np.array([pos, tail]).T, color=LINE, lw=0.75, ls=":")
+    arrow(ax, *tail, *(tail + 45 * direction / np.linalg.norm(direction)), TEAL)
+    label(ax, tail[0] + 3, tail[1] - 21, "drag", 12, TEAL, "right")
+
+    # The normal and tangent indicate directions, not impulse magnitudes.
+    n, t = normal[0] * [1, -1], tangent[0] * [1, -1]
+    b = flight.surface
+    center = np.array([590, 198])
+    radius = 28
+    point = center + radius * n
+    disk = point + radius * flight.radius / b.radius * n
+    ax.add_patch(Circle(center, radius, fc="#f0d1b1", ec=CORAL, lw=1.1))
+    ax.add_patch(Circle(disk, radius * flight.radius / b.radius, fc="#e5edf3", ec=BLUE, lw=1.2))
+    ax.plot(*np.array([center, disk + 46 * n]).T, color=LINE, lw=0.8, ls=":")
+    ax.plot(*np.array([point + 56 * t, point - 68 * t]).T, color=LINE, lw=0.8, ls=":")
+    ax.plot(*np.array([point + 8 * n, point + 8 * (n - t), point - 8 * t]).T, color=LINE, lw=0.8)
+    arrow(ax, *point, *(point + 74 * n), BLUE)
+    arrow(ax, *point, *(point - 68 * t), CORAL)
+    ax.scatter(*point, s=14, color=INK, zorder=4)
+    label(ax, 604, 106, "normal", 12, BLUE, "left")
+    label(ax, 641, 187, "tangent", 12, CORAL)
+
+    # Frame 48 is the detected contact window for this pair. Use the same
+    # three-frame horizontal velocity differences as the momentum control.
+    delta = 20 * (xy[51, pair, 0] - 2 * contact[:, 0] + xy[45, pair, 0])
+    axis = (contact[1] - contact[0]) * [1, -1]
+    axis /= np.linalg.norm(axis)
+    label(ax, 833, 104, "Change in horizontal velocity", 11.5, SLATE)
+    for i, dv, edge, fill in zip(pair, delta, (TEAL, BLUE), ("#e1f1e9", "#e5edf3")):
+        radius = 600 * world.bodies[i].radius
+        c = [838, 173] + np.sign(dv) * radius * axis
+        ax.add_patch(Circle(c, radius, fc=fill, ec=edge, lw=1.2))
+        arrow(ax, *c, c[0] + 99 * dv, c[1], edge)
+        label(ax, c[0] + 47 * dv, 132, f"{dv:+.2f} m/s".replace("-", "−"), 12, edge)
+
+    for x, text in [
+        (131, "We record each disk’s position\n60 times a second."),
+        (365, "The arc helps us estimate\ngravity and air drag."),
+        (590, "We split the kick into two parts\nto infer bounce and friction."),
+        (830, "We can estimate the mass ratio,\nbut not either mass on its own."),
+    ]:
+        label(ax, x, 263, text, 12.5)
+    save(
+        fig,
+        "reading-motion",
+        "Scene 560105: noisy positions, a fitted free flight, the contact frame at the bumper "
+        "and the measured horizontal velocity changes at the lower shelf.",
+    )
+
+
+def _bumper_detail(ax, record, cx, edited):
+    """Show the same patch of shelf at the closest recorded approach, before and after."""
+    world = record["world"]
+    edit = record["offsets"][0]
+    shift = np.array([edit["dx"], edit["dy"]]) if edited else np.zeros(2)
+    tracks = np.array(record["edited_xy" if edited else "original_xy"][1])
+    page = _drop(ax, world, tracks, cx, 234, 110, shift=shift)
+    bumper = world["bumpers"][1]
+    old = np.array(bumper["position"])
+    receiver = tracks[:, 3]
+    closest = np.linalg.norm(receiver - (old + shift), axis=1).argmin()
+    ax.add_patch(Circle(page(receiver[-1]), 110 * world["bodies"][3]["radius"], fc="white", ec=TEAL, zorder=4))
+
+    center = np.array([cx - 52, 130])
+    lens = Circle(center, 39, fc="white", ec="#b1bdbb", lw=0.9)
+    ax.add_patch(lens)
+    ax.plot(*np.array([center + [0, 39], page(old + shift) - [0, 6]]).T, color=LINE, lw=0.8, ls=":")
+
+    def zoom(p):
+        return center + (p - old + [0.0125, 0.03]) * [360, -360]
+
+    shelf = next(s for s in world["segments"] if s["id"] == "shelf_low")
+    y = shelf["a"][1] + shelf["radius"]
+    ax.plot(*zoom(np.array([[shelf["a"][0], y], [shelf["b"][0], y]])).T, color=LINE, lw=1, clip_path=lens)
+    if edited:
+        ax.add_patch(Circle(zoom(old), 360 * bumper["radius"], fc="none", ec=CORAL, ls="--", lw=0.85))
+        arrow(ax, *(zoom(old) + [22, -5]), *(zoom(old + shift) + [22, -5]), CORAL)
+    ax.add_patch(Circle(zoom(old + shift), 360 * bumper["radius"], fc="#f0d1b1", ec=CORAL))
+    ax.add_patch(Circle(zoom(receiver[closest]), 360 * world["bodies"][3]["radius"], fc="#e1f1e9", ec=TEAL))
+    arrow(ax, *(zoom(receiver[closest]) + [10, 0]), *(zoom(receiver[closest]) - [10, 0]), TEAL)
+
+
+def sparse_search(record):
+    """One square for each possible (execution offset, world) query."""
+    decision = record["decision"]
+    fig, ax = _plate("Which futures can we skip?", record["parent"], 333)
+    label(ax, 126, 66, "The original drop", 15)
+    label(ax, 480, 66, "Try eight edits in eight possible worlds", 15)
+    label(ax, 834, 66, "Move the second bumper", 15)
+    _bumper_detail(ax, record, 126, False)
+    _bumper_detail(ax, record, 834, True)
+
+    # Each edit has a center column followed by its four or eight corners.
+    # Sort worlds by query priority so the stopping point reads top to bottom.
+    order = np.argsort(-np.asarray(decision["weights"]), kind="stable")
+    ran = set(map(tuple, decision["queried_pairs"]))
+    groups = []
+    for i, command in enumerate(decision["commands"]):
+        a, b = command["span"]
+        x = 281 + a * 7.5 + 6 * i
+        right = x + (b - a) * 7.5 - 1.6
+        groups.append((x, right))
+        color = TEAL if i == decision["selection"] else BLUE
+        label(ax, (x + right) / 2, 122, str(i + 1), 12, color)
+        for j in range(a, b):
+            for row, k in enumerate(order):
+                used = (j, k) in ran
+                ax.add_patch(Rectangle(
+                    (x + (j - a) * 7.5, 134 + row * 8), 5.9, 6.4,
+                    fc=color if used else "white", ec=color if used else "#bdcbce", lw=0.55,
+                ))
+    for first, last, name in [(0, 2, "Bumper 1"), (3, 4, "Ramp"), (5, 6, "Launch"), (7, 7, "Bumper 2")]:
+        a, b = groups[first][0], groups[last][1]
+        label(ax, (a + b) / 2, 93, name, 11.5, SLATE)
+        ax.plot([a, a, b, b], [111, 106, 106, 111], color=LINE, lw=0.8)
+    for x, name, color in [(316, "Simulated", BLUE), (437, "Skipped", None), (542, "Chosen edit", TEAL)]:
+        ax.add_patch(Rectangle((x, 214), 8, 8, fc=color or "white", ec=color or LINE, lw=0.8))
+        label(ax, x + 14, 218, name, 12, SLATE, "left")
+
+    goal = record["policy"]["goal_m"] * 1000
+    label(ax, 126, 256, f"{1000 * record['original_m'][1]:.1f} mm of receiver travel", 13)
+    label(ax, 480, 256, f"{len(ran)} of {decision['full_forecast_calls']} forecasts needed", 14, BLUE)
+    label(ax, 834, 256, f"{record['worst_m'] * 1000:.1f} mm at worst", 13, TEAL)
+    ax.plot([24, 936], [278, 278], color="#dbe3e1", lw=0.8)
+    start = decision["commands"][decision["selection"]]["span"][0]
+    rejected = sum(j < start for j, _ in ran)
+    label(ax, 24, 305, f"It took {rejected} forecasts to rule out seven edits. The last one cleared the "
+          f"{goal:.0f} mm goal on all {record['reference_checks']} checks.", 13, align="left")
+    save(
+        fig,
+        "sparse-search",
+        "Each row is a possible world. Each column is an edit at its center or one execution corner. "
+        "Moving the lower bumper lets the receiver roll underneath it in scene 560105.",
+    )
+
+
 if __name__ == "__main__":
     style()
     plt.rcParams.update(
@@ -560,3 +788,6 @@ if __name__ == "__main__":
     contact()
     abduction()
     structural()
+    repair = repair_example()
+    reading_motion(repair)
+    sparse_search(repair)

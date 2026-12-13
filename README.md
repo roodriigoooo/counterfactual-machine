@@ -57,4 +57,30 @@ We tested seven unseen edits on each of 48 scenes with four to six disks. Across
 
 What does that mean for an actual edit? In scene 470000, shifting a bumper 20 mm right and 25 mm up brought average peak receiver travel from **174 to 205 mm**, past the 180 mm goal. All four tested corners of a ±2 mm placement box cleared the goal at both simulator rates. Across the 39 scenes that started below goal, 11 had a repair that passed those checks. The model proposed 18 edits and four passed. These multi-disk experiments run offline. The browser playground above still runs the one-ball experiment. [Successful and failed bumper edits](artifacts/structural-full-mass-repairs/structural-bumper-repairs.svg) · [All repair decisions](artifacts/structural-full-mass-repairs/results.json)
 
+### update: Which edit is worth verifying?
+
+Watch the blue disk fall. Its arc gives us clues about gravity and drag. The first bounce tells us about the surface. When two disks meet, the change in their speeds helps us estimate their mass ratio.
+
+![Scene 560105. A noisy track sampled 60 times a second, the fitted flight, the first bounce and the velocity changes when two disks meet.](docs/figures/reading-motion.svg)
+
+We get one more drop to test what we learned. Then the planner tries edits in eight plausible worlds. The default planner predicts receiver travel directly. The optional [ranked decoder](src/counterfactual/response_ranks.py) learns how much weight to give the smaller outcomes. Both can pass on a scene.
+
+```sh
+uv run counterfactual repair --parent 560105 --disks 4 --decoder ranked
+uv run counterfactual repair --parent 560886 --disks 5
+uv run counterfactual repair --parent 560886 --disks 5 --decoder ranked
+```
+
+In scene 560105 the ranked planner moves the second bumper 25 mm left and 20 mm up. That gives the green disk room to roll underneath. We verify just that edit at the center and four corners of a ±2 mm box, at both 1,920 and 3,840 Hz. The lowest of the ten measurements is **232.3 mm** against a 180 mm goal.
+
+![The search grid for eight edits. The planner rules out seven edits after 21 forecasts, then checks all 40 paths for the second bumper move.](docs/figures/sparse-search.svg)
+
+Each square is one possible simulation. We [stop early](src/counterfactual/sparse_ranks.py) when even the best remaining outcomes can't make an edit win. Across 480 fresh scenes and three seeds, this reproduced **all 1,440 decisions** using 40,045 of 535,032 forecast paths. On 18 matched scenes, median planning time including probe choice and fitting fell from **3.86 to 1.28 seconds**. [Search audit](src/counterfactual/sparse_audit.py) · [Timing protocol](src/counterfactual/rank_timing.py)
+
+Scene 560886 shows why the option to pass matters. The default planner suggests an edit that fails. The ranked planner declines. Each command saves the decision and figure under `artifacts/`. Use a fresh `--output` directory to bypass the cache.
+
+Across the [480 scenes](configs/response-ranks.json), the ranked decoder improved the forecast score (CRPS) by 1.31 mm over a correction based on the original drop. After separate calibration it verified fewer repairs, averaging 40.3 per seed versus 47.0.
+
+In a [separate test on 288 fresh failures](src/counterfactual/rank_confirmation.py), we changed only when to accept the top-ranked edit. We set the cutoff using scores from failed proposals. Verified repairs rose from **23.3 to 43.3 per seed**, and the share of proposals that failed rose from **4.1% to 9.7%**. This cutoff is still experimental and stays out of the CLI.
+
 Run the checks with `uv run pytest -q` and `npm test --prefix ui`. Rebuild the README diagrams with `uv run python scripts/draw_overview.py`. To redraw the disk-count comparison from the saved results, run `uv run counterfactual figures --output artifacts/structural-full-mass-final`.
